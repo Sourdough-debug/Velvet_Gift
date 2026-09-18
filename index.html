@@ -1,0 +1,1087 @@
+<!--Website Velvet Gift
+by DÆNISH
+14/09/2026-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Velvet Gift - Exclusive Wedding Favours</title>
+ 
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600;700&family=Playfair+Display:wght@500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+ 
+<!-- Tailwind (Play CDN - compiles utility classes in the browser, no build step needed) -->
+<script>
+  // Must run BEFORE the Tailwind script tag loads, so it picks up the custom font names
+  window.tailwind = window.tailwind || {};
+  tailwind = { config: {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ["'Playfair Display'", "serif"],
+          script: ["'Dancing Script'", "cursive"],
+        },
+      },
+    },
+  }};
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+ 
+<!-- React 18 + ReactDOM 18 (UMD builds - expose global React / ReactDOM, no bundler required) -->
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+ 
+<!-- Babel standalone - compiles the JSX below in the browser -->
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+ 
+<style>
+  body { margin: 0; }
+</style>
+</head>
+<body>
+ 
+<div id="root"></div>
+ 
+<script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+ 
+// ---- Brand colours ------------------------------------------------------------
+const C = {
+  cream: "#F5EAD8",
+  creamLight: "#FBF5EC",
+  creamMid: "#EDD9BC",
+  brownDark: "#3B1F0F",
+  brownMid: "#6B3D1E",
+  maroon: "#7A1430",
+  gold: "#C8A86B",
+  goldLight: "#E8D5A3",
+  border: "#D4BA97",
+};
+ 
+// ---- Nav links ---------------------------------------------------------
+const NAV = [
+  { label: "Wedding Favours", href: "#wedding-favours" },
+  { label: "Self Care & Essentials", href: "#self-care" },
+  { label: "Lifestyle Essentials", href: "#lifestyle" },
+  { label: "Terms & Shipping", href: "#terms" },
+  { label: "Contact Us", href: "#contact" },
+];
+ 
+// ---- Products ----------------------------------------------------------------
+const WEDDING_FAVOURS = [
+  {
+    id: "premium-tea-sugar",
+    name: "Premium Tea & Sugar",
+    tagline: "A perfect blend of tea",
+    price500: "RM2.30",
+    price100: "RM2.40",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Floral Box",
+      "Songket Tea Sachet (1pc)",
+      "Gold Blend Tea Sachet (1pc)",
+      "Sugar Sachet (1pc)",
+      "Tag Card (custom design)",
+      "Packaging",
+    ],
+    details: [
+      "Box Size: 7x7x7cm",
+      "Tag Card Size: 3.5x4.5cm",
+    ],
+    colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
+    extra: "Boh Tea Seri Songket Flavours: Earl Grey with Tangerine, Lemon Mandarin, Mango Tea, Lime & Ginger, Passion Fruit Tea, Lychee with Rose",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1762534729117-3096b82d84d8?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "bahulu-box",
+    name: "Bahulu in the Box",
+    tagline: "Traditional goodness, beautifully packed",
+    price500: "RM2.40",
+    price100: "RM2.50",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Floral Box",
+      "Bahulu (3pcs)",
+      "Tea Sachet (1pc)",
+      "Sugar Sachet (1pc)",
+      "Tag Card (custom design)",
+      "Packaging",
+    ],
+    details: [
+      "Box Size: 7x7x7cm",
+      "Tag Card Size: 3.5x4.5cm",
+    ],
+    colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1787074627208-add54721a34d?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "bahulu-drawstring",
+    name: "Bahulu & Drawstrings",
+    tagline: "A touch of tradition, a keepsake to treasure",
+    price500: "RM2.30",
+    price100: "RM2.40",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Canvas Drawstring (10x15cm)",
+      "Mini Bahulu (3pcs)",
+      "Design (Stamping on Drawstring)",
+      "Packaging",
+    ],
+    details: [],
+    colours: [],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "kapit-box",
+    name: "Kapit in the Box",
+    tagline: "Traditional goodness, beautifully packed",
+    price500: "RM2.50",
+    price100: "RM2.60",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Floral Box",
+      "Nyonya Kapit (1pc)",
+      "Tea Sachet (1pc)",
+      "Sugar Sachet (1pc)",
+      "Tag Card (custom design)",
+      "Packaging",
+    ],
+    details: [
+      "Box Size: 7x7x7cm",
+      "Tag Card Size: 3.5x4.5cm",
+    ],
+    colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
+    extra: "Nyonya Kapit Flavours: Chocolate / Peanut Butter",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1773507119542-b7d5b3d62105?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "choc-cookies",
+    name: "Mini Chocolate Chip Cookies",
+    tagline: "Baked specially for you",
+    price500: "RM2.50",
+    price100: "RM2.60",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Canvas Drawstring (10x15cm)",
+      "Mini Chocolate Chip Cookies (1 pack - 5-6pcs)",
+      "Design (Stamping on Drawstring)",
+      "Packaging",
+    ],
+    details: [],
+    colours: [],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1733515613004-2d3b073183d6?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "choc-bar-tea",
+    name: "Chocolate Bar & Tea",
+    tagline: "Sweet treats and Tea, a perfect little combo",
+    price500: "RM2.30",
+    price100: "RM2.40",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Canvas Drawstring (10x15cm)",
+      "Chocolate Bar (1pc)",
+      "Tea Sachet (1pc)",
+      "Sugar Sachet (1pc)",
+      "Design (Stamping on Drawstring)",
+      "Packaging",
+    ],
+    details: [],
+    colours: [],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1674620213535-9b2a2553ef40?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "envelope-tea",
+    name: "Envelope Tea",
+    tagline: "A Little Tea, A Lot of Love",
+    price500: "RM2.50",
+    price100: "RM2.60",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Boh Tea Gold Blend (2pcs)",
+      "Sugar Sachet (1pc)",
+      "Envelope Box (white)",
+      "Sticker (custom design)",
+      "Packaging",
+    ],
+    details: [],
+    colours: [],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1762534729117-3096b82d84d8?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "premium-envelope-tea",
+    name: "Premium Envelope Tea",
+    tagline: "A Little Tea, A Lot of Love",
+    price500: "RM2.80",
+    price100: "RM2.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Premium Boh Tea Songket (1pc)",
+      "Boh Tea Gold Blend (1pc)",
+      "Sugar Sachet (1pc)",
+      "Envelope Box (white)",
+      "Sticker (custom design)",
+      "Packaging",
+    ],
+    details: [],
+    colours: [],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1773507119542-b7d5b3d62105?w=700&h=520&fit=crop&auto=format",
+  },
+];
+ 
+const SELF_CARE = [
+  {
+    id: "nail-clipper",
+    name: "Nail Clipper",
+    tagline: "A perfect gift for all",
+    price500: "RM2.70",
+    price100: "RM2.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Nail Clipper (7.5x2cm)",
+      "Thank You / Wish Card (13x7cm)",
+      "Design (custom on card)",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Rabbit Pink", "Rabbit Beige", "Ear Pink", "Ear Beige", "Candy Pink", "Candy Beige", "Bear Pink", "Bear Beige", "Cherry Pink", "Cherry Beige", "Strawberry Pink", "Strawberry Beige", "Ribbon Pink", "Ribbon Beige"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1678695371240-fa8bce9a3bfa?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "nail-clipper-pillow",
+    name: "Nail Clipper & Pillow Box",
+    tagline: "A perfect gift for all",
+    price500: "RM2.90",
+    price100: "RM3.00",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Nail Clipper (7.5x2cm)",
+      "Thank You / Wish Card (12.3x6.3cm)",
+      "Pillow Box White (12.5x6.5cm)",
+      "Design (custom on card)",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Rabbit Pink", "Rabbit Beige", "Ear Pink", "Ear Beige", "Candy Pink", "Candy Beige", "Bear Pink", "Bear Beige", "Cherry Pink", "Cherry Beige", "Strawberry Pink", "Strawberry Beige", "Ribbon Pink", "Ribbon Beige"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1554057009-c6911ad8ef2c?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "manicure-satin",
+    name: "Manicure Set with Satin Drawstring",
+    tagline: "Your Everyday Grooming Essential",
+    price500: "RM3.80",
+    price100: "RM3.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Manicure Set",
+      "Satin Drawstring (10x15cm) — Cream colour only",
+      "Engraving",
+      "DTF / Tag Card",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Blue", "Mint Green", "Peach", "Lilac"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1678444120788-0c7933538a48?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "manicure-set",
+    name: "Manicure Set",
+    tagline: "Your Everyday Grooming Essential",
+    price500: "RM3.50",
+    price100: "RM3.60",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Manicure Set",
+      "Engraving",
+      "Tag Card (custom design on card)",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Blue", "Mint Green", "Peach", "Lilac"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1678695371240-fa8bce9a3bfa?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "car-perfume",
+    name: "Car Perfume",
+    tagline: "A little scent, a lasting memory",
+    price500: "RM3.90",
+    price100: "RM4.20",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Car Perfume (10ml)",
+      "White Box With Handle",
+      "Wish Card (9x9cm, custom design)",
+      "Packaging",
+    ],
+    details: [],
+    colours: [],
+    extra: "Available Scents: Raudhah, Flora, Lavender, Bubble Gum, Honey Dew, Downy",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1773507119542-b7d5b3d62105?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "cosmetic-bag",
+    name: "Cosmetic Bag",
+    tagline: "May This Little Bag Hold Beautiful Memories",
+    price500: "RM4.50",
+    price100: "RM4.60",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Cosmetic Bag / Toiletry Bag (13x21.5x9cm)",
+      "Paper Sleeve",
+      "Laser Engrave",
+      "Design (custom on paper sleeve)",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Sky Blue", "Champaigne", "Beige", "Soft Pink"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1787074627208-add54721a34d?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "cosmetic-bag-satin",
+    name: "Cosmetic Bag & Satin Drawstring",
+    tagline: "May This Little Bag Hold Beautiful Memories",
+    price500: "RM5.80",
+    price100: "RM5.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Cosmetic Bag / Toiletry Bag (13x21.5x9cm)",
+      "Paper Sleeve",
+      "Satin Drawstring (13x18cm) — Cream colour only",
+      "Laser Engrave",
+      "Design (custom on paper sleeve)",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Sky Blue", "Champaigne", "Beige", "Soft Pink"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1733515613004-2d3b073183d6?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "hand-cream",
+    name: "Hand Cream & Pocket Mirror",
+    tagline: "Because self care is always a good idea",
+    price500: "RM2.50",
+    price100: "RM2.60",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "100pcs - 499pcs",
+    includes: [
+      "Satin Drawstring (10x15cm)",
+      "Hand Cream 30g (1pc)",
+      "Pocket Mirror (1pc)",
+      "Pocket Tissue (1pc)",
+      "Sticker (custom design)",
+      "Packaging",
+    ],
+    details: [],
+    colours: [],
+    extra: "Available for pickup / delivery / postage",
+    note: "Customers are advised to place orders at least ONE (1) month prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1554057009-c6911ad8ef2c?w=700&h=520&fit=crop&auto=format",
+  },
+];
+ 
+const LIFESTYLE = [
+  {
+    id: "card-holder",
+    name: "Card Holder",
+    tagline: "A gift you'll carry everywhere",
+    price500: "RM3.80",
+    price100: "RM3.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Card Holder (10.2x8.2cm)",
+      "Paper Sleeve (custom design on sleeve)",
+      "Engraving / Emboss",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Grey", "Black", "Red", "Navy", "Light Blue", "Teal", "Tan", "Brown"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "card-holder-sleeve",
+    name: "Card Holder with Card Sleeve",
+    tagline: "A gift you'll carry everywhere",
+    price500: "RM4.80",
+    price100: "RM4.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Card Holder (10.2x8.2cm)",
+      "Card Sleeve (custom design on card)",
+      "Engraving / Emboss",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Grey", "Black", "Red", "Navy", "Light Blue", "Teal", "Tan", "Brown"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1628483211662-9bcc692c46dc?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "card-holder-satin",
+    name: "Card Holder with Satin Drawstring",
+    tagline: "A gift you'll carry everywhere",
+    price500: "RM4.80",
+    price100: "RM4.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Card Holder (10.2x8.2cm)",
+      "Transparent Box (with ribbon)",
+      "Engraving / Emboss",
+      "Tag Card / DTF Sticker",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Grey", "Black", "Red", "Navy", "Light Blue", "Teal", "Tan", "Brown"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=700&h=520&fit=crop&auto=format",
+  },
+];
+ 
+// ---- Components ---------------------------------------------------------------
+function BowIcon({ size = 32 }) {
+  return (
+    <svg width="90" height="70" viewBox="0 0 120 72" fill="none">
+    <line x1="-20" y1="36" x2="25" y2="36" stroke="#B8935A" stroke-width="2" />
+    <line x1="95" y1="36" x2="150" y2="36" stroke="#B8935A" stroke-width="2" />
+    <path d="M60 36 L14 4" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M60 36 L106 4" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M60 36 C48 24 30 22 24 30 C18 38 34 42 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M60 36 C72 24 90 22 96 30 C102 38 86 42 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M60 36 C48 48 32 60 26 54 C20 48 34 40 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M60 36 C72 48 88 60 94 54 C100 48 86 40 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
+  </svg>
+  );
+}
+ 
+function SectionHeader({ tag, title, sub }) {
+  return (
+    <div className="text-center mb-12">
+      <div className="flex items-center justify-center mb-3">
+        <BowIcon size={36} />
+      </div>
+      <p className="text-xs tracking-[0.35em] uppercase mb-2" style={{ color: C.gold, fontFamily: "'Lato', sans-serif" }}>{tag}</p>
+      <h2 className="font-display text-3xl md:text-5xl font-bold mb-3" style={{ color: C.brownDark }}>{title}</h2>
+      {sub && <p className="text-sm md:text-base max-w-xl mx-auto leading-relaxed" style={{ color: C.brownMid }}>{sub}</p>}
+    </div>
+  );
+}
+ 
+function PriceTag({ label, price }) {
+  return (
+    <div className="text-center">
+      <p className="text-xs tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label}</p>
+      <p className="font-display text-3xl md:text-4xl font-bold" style={{ color: C.maroon }}>{price}<span className="text-base font-normal">/pc</span></p>
+    </div>
+  );
+}
+ 
+function Divider() {
+  return (
+    <div className="flex items-center gap-3 my-3">
+      <div className="flex-1 h-px" style={{ background: C.border }} />
+      <div className="w-1.5 h-1.5 rounded-full" style={{ background: C.gold }} />
+      <div className="flex-1 h-px" style={{ background: C.border }} />
+    </div>
+  );
+}
+ 
+function ProductCard({ p }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="rounded-2xl overflow-hidden shadow-sm flex flex-col"
+      style={{ background: C.creamLight, border: `1px solid ${C.border}` }}
+    >
+      {/* Image */}
+      <div className="relative overflow-hidden" style={{ height: 220, background: C.creamMid }}>
+        <img src={p.img} alt={p.name} className="w-full h-full object-cover" loading="lazy" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(59,31,15,0.3))" }} />
+      </div>
+ 
+      {/* Body */}
+      <div className="p-5 flex flex-col flex-1">
+        <p className="font-script italic text-sm mb-1" style={{ color: C.gold, fontSize: "0.9rem" }}>{p.tagline}</p>
+        <h3 className="font-display font-bold text-xl leading-tight mb-3" style={{ color: C.brownDark }}>{p.name}</h3>
+ 
+        {/* Prices */}
+        <div className="flex gap-4 justify-around mb-4">
+          <PriceTag label={p.priceLabel500} price={p.price500} />
+          <div className="w-px" style={{ background: C.border }} />
+          <PriceTag label={p.priceLabel100} price={p.price100} />
+        </div>
+ 
+        <Divider />
+ 
+        {/* Package includes */}
+        <div className="mt-3">
+          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: C.brownMid }}>Package Includes</p>
+          <ul className="space-y-1">
+            {p.includes.slice(0, open ? p.includes.length : 4).map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm" style={{ color: C.brownDark }}>
+                <span style={{ color: C.gold, marginTop: 3 }}>✦</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          {p.includes.length > 4 && (
+            <button className="mt-2 text-xs font-semibold hover:underline" style={{ color: C.maroon }} onClick={() => setOpen(!open)}>
+              {open ? "Show less ▲" : `+${p.includes.length - 4} more ▼`}
+            </button>
+          )}
+        </div>
+ 
+        {/* Details & colours */}
+        {p.details.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {p.details.map((d) => (
+              <span key={d} className="text-xs px-2 py-1 rounded-full" style={{ background: C.creamMid, color: C.brownMid }}>{d}</span>
+            ))}
+          </div>
+        )}
+        {p.colours.length > 0 && (
+          <div className="mt-3">
+            <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: C.brownMid }}>Colours Available</p>
+            <div className="flex flex-wrap gap-1">
+              {p.colours.map((c) => (
+                <span key={c} className="text-xs px-2 py-0.5 rounded-full border" style={{ borderColor: C.border, color: C.brownDark }}>{c}</span>
+              ))}
+            </div>
+          </div>
+        )}
+        {p.extra && (
+          <p className="mt-3 text-xs leading-relaxed italic" style={{ color: C.brownMid }}>{p.extra}</p>
+        )}
+ 
+        <div className="flex-1" />
+        <div className="mt-4 pt-3" style={{ borderTop: `1px solid ${C.border}` }}>
+          <p className="text-xs italic text-center" style={{ color: C.brownMid }}>{p.note}</p>
+        </div>
+ 
+        <button
+          className="mt-4 w-full py-3 rounded-full text-sm font-bold tracking-widest uppercase transition-all hover:opacity-90 active:scale-95"
+          style={{ background: C.maroon, color: C.creamLight }}
+        >
+          Enquire Now
+        </button>
+      </div>
+    </div>
+  );
+}
+ 
+// ----Main App -----------------------------------------------------------------
+function App() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeTab, setActiveTab] = useState("wedding");
+ 
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", fn, { passive: true });
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+ 
+  const scrollTo = (href) => {
+    setMobileOpen(false);
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+ 
+  return (
+    <div style={{ background: C.cream, color: C.brownDark, fontFamily: "'Lato', sans-serif" }}>
+ 
+      {/* -- Promo Bar -- */}
+      <div className="text-center py-2 text-xs tracking-widest" style={{ background: C.maroon, color: C.goldLight }}>
+        ✦ Self Pickup available at USJ 1, Subang Jaya · Prior arrangement required · No walk-in service ✦
+      </div>
+ 
+      {/* -- Navigation -- */}
+      <header
+        className="sticky top-0 z-50 transition-all duration-300"
+        style={{
+          background: scrolled ? "rgba(245,234,216,0.97)" : C.cream,
+          borderBottom: `1px solid ${C.border}`,
+          backdropFilter: scrolled ? "blur(8px)" : "none",
+          boxShadow: scrolled ? "0 2px 20px rgba(59,31,15,0.08)" : "none",
+        }}
+      >
+        <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
+          {/* Logo */}
+          <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex flex-col items-start">
+            <span className="font-display font-bold text-2xl leading-none" style={{ color: C.brownDark }}>VELVET GIFT</span>
+            <span className="text-xs tracking-[0.2em] leading-none mt-0.5" style={{ color: C.gold }}>EXCLUSIVE WEDDING GIFT</span>
+          </button>
+ 
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {NAV.map((link) => (
+              <button
+                key={link.label}
+                onClick={() => scrollTo(link.href)}
+                className="px-4 py-2 text-sm rounded-full transition-all hover:opacity-80"
+                style={{ color: C.brownDark }}
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
+ 
+          {/* Enquire + burger */}
+          <div className="flex items-center gap-3">
+            <a
+              href="https://wa.me/60XXXXXXXX"
+              className="hidden sm:flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold transition-all hover:opacity-90"
+              style={{ background: C.maroon, color: C.creamLight }}
+            >
+              <span>💬</span> WhatsApp
+            </a>
+            <button
+              className="lg:hidden p-2 rounded-lg"
+              style={{ color: C.brownDark }}
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle menu"
+            >
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                {mobileOpen
+                  ? <path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" />
+                  : <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />}
+              </svg>
+            </button>
+          </div>
+        </div>
+ 
+        {/* Mobile nav */}
+        {mobileOpen && (
+          <div className="lg:hidden px-4 pb-4 space-y-1" style={{ borderTop: `1px solid ${C.border}` }}>
+            {NAV.map((link) => (
+              <button
+                key={link.label}
+                onClick={() => scrollTo(link.href)}
+                className="block w-full text-left px-4 py-3 rounded-xl text-sm transition-all"
+                style={{ color: C.brownDark, background: "transparent" }}
+              >
+                {link.label}
+              </button>
+            ))}
+            <a
+              href="https://wa.me/60XXXXXXXX"
+              className="flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold mt-2"
+              style={{ background: C.maroon, color: C.creamLight }}
+            >
+              💬 WhatsApp Us
+            </a>
+          </div>
+        )}
+      </header>
+ 
+      {/* -- Hero -- */}
+      <section
+        className="relative overflow-hidden"
+        style={{ background: `linear-gradient(135deg, ${C.creamLight} 0%, ${C.creamMid} 100%)` }}
+      >
+        {/* Decorative geometric pattern overlay */}
+        <div className="absolute inset-0 opacity-10" style={{
+          backgroundImage: `repeating-linear-gradient(45deg, ${C.gold} 0, ${C.gold} 1px, transparent 0, transparent 50%)`,
+          backgroundSize: "20px 20px"
+        }} />
+ 
+        <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 relative">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <BowIcon size={60} />
+              </div>
+              <p className="text-xs tracking-[0.4em] uppercase mb-3 font-semibold" style={{ color: C.gold }}>Exclusive Wedding Favours</p>
+              <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight mb-4" style={{ color: C.brownDark }}>
+                Gifts That Tell<br />
+                <span className="font-script italic font-normal" style={{ color: C.maroon, fontSize: "1.15em" }}>Your Love Story</span>
+              </h1>
+              <p className="text-base md:text-lg leading-relaxed mb-8 max-w-md" style={{ color: C.brownMid }}>
+                Beautifully curated wedding favours and gifts personalised, packed with love and delivered to your guests.
+                From RM2.30/pc with full custom design.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  onClick={() => scrollTo("#wedding-favours")}
+                  className="px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest transition-all hover:opacity-90 shadow-md"
+                  style={{ background: C.maroon, color: C.creamLight }}
+                >
+                  View Catalogue
+                </button>
+                <a
+                  href="https://wa.me/601119188492"
+                  className="px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest transition-all hover:opacity-90 border-2"
+                  style={{ borderColor: C.maroon, color: C.maroon, background: "transparent" }}
+                >
+                  Enquire Now
+                </a>
+              </div>
+            </div>
+ 
+            {/* Hero image grid */}
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgzC8T4ZJU05zt4XQsHZiMEoP1NeMPclIv9aosErNCVuToRape0CgM_Igy&s=10&fit=crop&auto=format",
+                "https://bohtea.com/wp-content/uploads/2017/10/ss-gift-set-items.jpg?w=400&h=280&fit=crop&auto=format",
+                "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=400&h=280&fit=crop&auto=format",
+                "C:\Users\muhda\Downloads\Gemini_Generated_Image_jwb69bjwb69bjwb6.jpg?w=400&h=480&fit=crop&auto=format",
+              ].map((src, i) => (
+                <div
+                  key={i}
+                  className={`overflow-hidden rounded-2xl shadow-md ${i === 0 || i === 3 ? "row-span-1" : ""}`}
+                  style={{ background: C.creamMid, height: i % 2 === 0 ? 220 : 160 }}
+                >
+                  <img src={src} alt="Wedding favour" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+ 
+          {/* Stats strip */}
+          <div
+  className="grid grid-cols-2 gap-6 mt-12 rounded-2xl p-6"
+  style={{ background: "rgba(59,31,15,0.06)", border: `1px solid ${C.border}` }}
+>
+  {[
+    { val: "RM2.30", label: "Starting price per piece" },
+    { val: "USJ 1", label: "Self pickup, Subang Jaya" },
+  ].map((s) => (
+    <div key={s.label} className="text-center">
+      <p
+        className="font-display font-bold text-xl md:text-2xl"
+        style={{ color: C.maroon }}
+      >
+        {s.val}
+      </p>
+      <p
+        className="text-xs mt-1 leading-snug"
+        style={{ color: C.brownMid }}
+      >
+        {s.label}
+      </p>
+    </div>
+  ))}
+</div>
+        </div>
+      </section>
+ 
+      {/* -- Category Tabs -- */}
+      <div className="sticky z-40" style={{ top: 64, background: C.cream, borderBottom: `1px solid ${C.border}` }}>
+        <div className="max-w-6xl mx-auto px-4 flex overflow-x-auto" style={{ scrollbarWidth: "none" }}>
+          {[
+            { key: "wedding", label: "Wedding Favours", href: "#wedding-favours" },
+            { key: "selfcare", label: "Self Care & Essentials", href: "#self-care" },
+            { key: "lifestyle", label: "Lifestyle Essentials", href: "#lifestyle" },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => { setActiveTab(tab.key); scrollTo(tab.href); }}
+              className="flex-shrink-0 px-5 py-4 text-sm font-semibold border-b-2 transition-all"
+              style={{
+                borderColor: activeTab === tab.key ? C.maroon : "transparent",
+                color: activeTab === tab.key ? C.maroon : C.brownMid,
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+ 
+      {/* -- Wedding Favours -- */}
+      <section id="wedding-favours" className="py-16 max-w-6xl mx-auto px-4">
+        <SectionHeader
+          tag="Wedding Favours"
+          title="Cherished Tokens of Love"
+          sub="Every piece is thoughtfully curated and custom designed to make your special day unforgettable."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {WEDDING_FAVOURS.map((p) => <ProductCard key={p.id} p={p} />)}
+        </div>
+      </section>
+ 
+      {/* -- Divider banner -- */}
+      <div className="py-12 text-center" style={{ background: C.maroon }}>
+        <BowIcon size={44} />
+        <p className="font-display text-2xl md:text-4xl font-bold mt-3 mb-2" style={{ color: C.goldLight }}>
+          Every Detail, Personalised
+        </p>
+        <p className="text-sm md:text-base max-w-lg mx-auto" style={{ color: "rgba(232,213,163,0.75)" }}>
+          All tag cards, stickers, and engravings are custom-designed to your wedding details. Share your date and names — we handle the rest.
+        </p>
+      </div>
+ 
+      {/* -- Self Care & Essentials -- */}
+      <section id="self-care" className="py-16 max-w-6xl mx-auto px-4">
+        <SectionHeader
+          tag="Self Care & Essentials"
+          title="Gifts They'll Use Every Day"
+          sub="Practical, beautiful, and personal — self care gifts that go beyond the celebration."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {SELF_CARE.map((p) => <ProductCard key={p.id} p={p} />)}
+        </div>
+      </section>
+ 
+      {/* -- Lifestyle Essentials -- */}
+      <section id="lifestyle" className="py-16 max-w-6xl mx-auto px-4" style={{ background: C.creamLight }}>
+        <SectionHeader
+          tag="Lifestyle Essentials"
+          title="Keepsakes That Last"
+          sub="Card holders crafted to be carried every day — a lasting reminder of your beautiful day."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          {LIFESTYLE.map((p) => <ProductCard key={p.id} p={p} />)}
+        </div>
+      </section>
+ 
+      {/* -- Why Choose Us -- */}
+      <section className="py-16" style={{ background: C.creamMid }}>
+        <div className="max-w-6xl mx-auto px-4">
+          <SectionHeader tag="Why VELVET GIFT" title="Why Couples Choose Us" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { icon: "✦", title: "Custom Design Included", desc: "Every package includes your custom tag card, sticker, or engraving — no extra design fees." },
+              { icon: "✦", title: "Starting from RM2.30/pc", desc: "Competitive bulk pricing with no compromise on quality or presentation." },
+              { icon: "✦", title: "Trusted Local Brand", desc: "Based in USJ 1, Subang Jaya — self pickup available. Shipped via J&T, Pos Laju & Lalamove." },
+              { icon: "✦", title: "Early Planning Support", desc: "Book early for best availability. We advise 1-2 months lead time for large orders above 500pcs." },
+            ].map((f) => (
+              <div key={f.title} className="p-6 rounded-2xl text-center" style={{ background: C.creamLight, border: `1px solid ${C.border}` }}>
+                <p className="text-2xl mb-3" style={{ color: C.gold }}>{f.icon}</p>
+                <h3 className="font-display font-bold text-lg mb-2" style={{ color: C.brownDark }}>{f.title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: C.brownMid }}>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+ 
+      {/* -- Terms & Conditions -- */}
+      <section id="terms" className="py-16" style={{ background: C.cream }}>
+        <div className="max-w-4xl mx-auto px-4">
+          <SectionHeader tag="Policies" title="Terms & Conditions" />
+ 
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {[
+              {
+                title: "Cancellation",
+                icon: "📅",
+                points: [
+                  "Any cancellation or postponement of booked events is entitled for rescheduling.",
+                  "If cancellation is from our side, we will offer a refund or transfer the deposit to other events, families, or friends.",
+                ],
+              },
+              {
+                title: "Refund",
+                icon: "💸",
+                points: [
+                  "Refund is only made if the event cancellation is from VELVET GIFT.",
+                  "Since we do not refund, all bookings are given a one (1) year extended period.",
+                  "Accepted refunds will be processed within three (3) weeks.",
+                ],
+              },
+              {
+                title: "Extra Charges",
+                icon: "➕",
+                points: [
+                  "Item customisation not stated in the package is subject to additional price.",
+                  "URGENT ORDERS (less than 3 weeks prior to event date) will incur additional charges.",
+                  "Shipping fees apply for all deliveries — charges depend on location and courier selected.",
+                ],
+              },
+            ].map((block) => (
+              <div key={block.title} className="p-6 rounded-2xl" style={{ background: C.creamLight, border: `1px solid ${C.border}` }}>
+                <div className="text-3xl mb-3">{block.icon}</div>
+                <h3 className="font-display font-bold text-xl mb-3" style={{ color: C.brownDark }}>{block.title}</h3>
+                <ul className="space-y-2">
+                  {block.points.map((pt, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm leading-relaxed" style={{ color: C.brownMid }}>
+                      <span style={{ color: C.gold, flexShrink: 0, marginTop: 2 }}>{i + 1}.</span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+ 
+          {/* Shipping */}
+          <div className="rounded-2xl p-6 md:p-8" style={{ background: C.brownDark }}>
+            <div className="flex items-center gap-3 mb-4">
+              <BowIcon size={36} />
+              <h3 className="font-display font-bold text-2xl" style={{ color: C.goldLight }}>Shipping</h3>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                {[
+                  "Shipping fees apply for all deliveries. Charges depend on location and the courier service selected.",
+                  "Postage will be charged according to current courier rates and informed after your order is placed.",
+                  "SELF PICKUP is available in the USJ 1 (Subang Jaya) area. Prior arrangement is required. No walk-in service.",
+                ].map((pt, i) => (
+                  <p key={i} className="text-sm leading-relaxed flex items-start gap-2" style={{ color: "rgba(232,213,163,0.85)" }}>
+                    <span style={{ color: C.gold, flexShrink: 0 }}>✦</span> {pt}
+                  </p>
+                ))}
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-widest mb-4 font-semibold" style={{ color: C.gold }}>Our Courier Partners</p>
+                <div className="flex flex-wrap gap-3">
+                  {["J&T Express", "Pos Laju", "Lalamove"].map((c) => (
+                    <span key={c} className="px-4 py-2 rounded-full text-sm font-bold" style={{ background: C.creamLight, color: C.brownDark }}>
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      {/* -- Contact / CTA -- */}
+      <section id="contact" style={{ background: `linear-gradient(135deg, ${C.maroon} 0%, #5A0F25 100%)` }} className="py-16">
+        <div className="max-w-2xl mx-auto px-4 text-center">
+          <BowIcon size={52} />
+          <h2 className="font-display text-3xl md:text-5xl font-bold mt-4 mb-3" style={{ color: C.goldLight }}>
+            Ready to Order?
+          </h2>
+          <p className="text-sm md:text-base leading-relaxed mb-8" style={{ color: "rgba(232,213,163,0.8)" }}>
+            Send us a WhatsApp message with your event date, product choice, quantity, and any customisation requests. We'll get back to you within 24 hours.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="https://wa.me/601119188492"
+              className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold uppercase tracking-widest transition-all hover:opacity-90 shadow-lg"
+              style={{ background: C.goldLight, color: C.brownDark }}
+            >
+              💬 WhatsApp Now
+            </a>
+            <a
+              href="mailto:hello@velvetgift.my"
+              className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold uppercase tracking-widest border-2 transition-all hover:opacity-90"
+              style={{ borderColor: C.goldLight, color: C.goldLight }}
+            >
+              ✉ Email Us
+            </a>
+          </div>
+          <p className="mt-6 text-xs" style={{ color: "rgba(232,213,163,0.55)" }}>
+            Self pickup: USJ 1, Subang Jaya · Delivery via J&T, Pos Laju & Lalamove
+          </p>
+        </div>
+      </section>
+ 
+      {/* -- Footer -- */}
+      <footer style={{ background: C.maroon, borderTop: `1px solid rgba(200,168,107,0.2)` }}>
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+            <div className="sm:col-span-2 lg:col-span-1">
+              <div className="mb-3 flex items-center gap-2">
+                <BowIcon size={32} />
+                <div>
+                  <p className="font-display font-bold text-lg leading-none" style={{ color: C.goldLight }}>VELVET GIFT</p>
+                  <p className="text-xs tracking-widest" style={{ color: C.gold }}>EXCLUSIVE WEDDING</p>
+                </div>
+              </div>
+              <p className="text-sm leading-relaxed" style={{ color: "rgba(232,213,163,0.6)" }}>
+                Personalised wedding favours for your most memorable day.
+              </p>
+            </div>
+ 
+            {[
+              {
+                title: "Wedding Favours",
+                links: ["Premium Tea & Sugar", "Bahulu in the Box", "Bahulu & Drawstrings", "Kapit in the Box", "Mini Choc Chip Cookies", "Chocolate Bar & Tea", "Envelope Tea", "Premium Envelope Tea"],
+              },
+              {
+                title: "Self Care & Lifestyle",
+                links: ["Nail Clipper", "Nail Clipper & Pillow Box", "Manicure Set", "Car Perfume", "Cosmetic Bag", "Hand Cream & Mirror", "Card Holder", "Card Holder with Sleeve"],
+              },
+              {
+                title: "Information",
+                links: ["How to Order", "Cancellation Policy", "Refund Policy", "Shipping Info", "Self Pickup — USJ 1", "Contact Us"],
+              },
+            ].map((col) => (
+              <div key={col.title}>
+                <p className="font-bold text-xs uppercase tracking-widest mb-4" style={{ color: C.gold }}>{col.title}</p>
+                <ul className="space-y-2">
+                  {col.links.map((l) => (
+                    <li key={l}>
+                      <a href="#" className="text-xs hover:opacity-100 transition-opacity" style={{ color: "rgba(232,213,163,0.55)" }}>{l}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+ 
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: `1px solid rgba(200,168,107,0.15)` }}>
+            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>
+              © 2026 Velvet Gift. All rights reserved. · velvetgift.my
+            </p>
+            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>
+              Made with ❤ for every couple's special day
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+ 
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+ 
+</body>
+</html>
