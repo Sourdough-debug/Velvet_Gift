@@ -596,6 +596,7 @@ function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState("wedding");
+  const [modalProduct, setModalProduct] = useState(null);
  
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
