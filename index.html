@@ -537,84 +537,55 @@ function Divider() {
   );
 }
  
-function ProductCard({ p }) {
-  const [open, setOpen] = useState(false);
+function ProductCard({ p, onOpen }) {
   return (
     <div
-      className="rounded-2xl overflow-hidden shadow-sm flex flex-col"
+      className="rounded-2xl overflow-hidden shadow-sm flex flex-col transition-transform hover:-translate-y-1"
       style={{ background: C.creamLight, border: `1px solid ${C.border}` }}
     >
-      {/* Image */}
-      <div className="relative overflow-hidden" style={{ height: 220, background: C.creamMid }}>
-        <img src={p.img} alt={p.name} className="w-full h-full object-cover" loading="lazy" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 50%, rgba(59,31,15,0.3))" }} />
-      </div>
- 
-      {/* Body */}
-      <div className="p-5 flex flex-col flex-1">
-        <p className="font-script italic text-sm mb-1" style={{ color: C.gold, fontSize: "0.9rem" }}>{p.tagline}</p>
-        <h3 className="font-display font-bold text-xl leading-tight mb-3" style={{ color: C.brownDark }}>{p.name}</h3>
- 
-        {/* Prices */}
-        <div className="flex gap-4 justify-around mb-4">
-          <PriceTag label={p.priceLabel500} price={p.price500} />
-          <div className="w-px" style={{ background: C.border }} />
-          <PriceTag label={p.priceLabel100} price={p.price100} />
-        </div>
- 
-        <Divider />
- 
-        {/* Package includes */}
-        <div className="mt-3">
-          <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: C.brownMid }}>Package Includes</p>
-          <ul className="space-y-1">
-            {p.includes.slice(0, open ? p.includes.length : 4).map((item) => (
-              <li key={item} className="flex items-start gap-2 text-sm" style={{ color: C.brownDark }}>
-                <span style={{ color: C.gold, marginTop: 3 }}>✦</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-          {p.includes.length > 4 && (
-            <button className="mt-2 text-xs font-semibold hover:underline" style={{ color: C.maroon }} onClick={() => setOpen(!open)}>
-              {open ? "Show less ▲" : `+${p.includes.length - 4} more ▼`}
-            </button>
-          )}
-        </div>
- 
-        {/* Details & colours */}
-        {p.details.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {p.details.map((d) => (
-              <span key={d} className="text-xs px-2 py-1 rounded-full" style={{ background: C.creamMid, color: C.brownMid }}>{d}</span>
-            ))}
-          </div>
-        )}
-        {p.colours.length > 0 && (
-          <div className="mt-3">
-            <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: C.brownMid }}>Colours Available</p>
-            <div className="flex flex-wrap gap-1">
-              {p.colours.map((c) => (
-                <span key={c} className="text-xs px-2 py-0.5 rounded-full border" style={{ borderColor: C.border, color: C.brownDark }}>{c}</span>
-              ))}
-            </div>
-          </div>
-        )}
-        {p.extra && (
-          <p className="mt-3 text-xs leading-relaxed italic" style={{ color: C.brownMid }}>{p.extra}</p>
-        )}
- 
-        <div className="flex-1" />
-        <div className="mt-4 pt-3" style={{ borderTop: `1px solid ${C.border}` }}>
-          <p className="text-xs italic text-center" style={{ color: C.brownMid }}>{p.note}</p>
-        </div>
- 
-        <button
-          className="mt-4 w-full py-3 rounded-full text-sm font-bold tracking-widest uppercase transition-all hover:opacity-90 active:scale-95"
-          style={{ background: C.maroon, color: C.creamLight }}
+      {/* Clickable Image */}
+      <button
+        onClick={() => onOpen(p)}
+        className="relative overflow-hidden group"
+        style={{ height: 240, background: C.creamMid }}
+        aria-label={`View details for ${p.name}`}
+      >
+        <img
+          src={p.img}
+          alt={p.name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
+        <div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+          style={{ background: "rgba(59,31,15,0.35)" }}
         >
-          Enquire Now
-        </button>
+          <span
+            className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest"
+            style={{ background: C.creamLight, color: C.maroon }}
+          >
+            View Details
+          </span>
+        </div>
+      </button>
+ 
+      {/* Minimal body — name + BOLD prices only */}
+      <div className="p-5 flex flex-col flex-1 items-center text-center">
+        <p className="font-script italic text-sm mb-1" style={{ color: C.gold }}>{p.tagline}</p>
+        <h3 className="font-display font-bold text-lg leading-tight mb-4" style={{ color: C.brownDark }}>{p.name}</h3>
+ 
+        {/* BOLD prices */}
+        <div className="flex gap-4 justify-center items-center w-full">
+          <div className="text-center">
+            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel500}</p>
+            <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{p.price500}<span className="text-xs font-bold">/pc</span></p>
+          </div>
+          <div className="w-px h-10" style={{ background: C.border }} />
+          <div className="text-center">
+            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel100}</p>
+            <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{p.price100}<span className="text-xs font-bold">/pc</span></p>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -680,7 +651,7 @@ function App() {
           {/* Enquire + burger */}
           <div className="flex items-center gap-3">
             <a
-              href="https://wa.me/60XXXXXXXX"
+              href="https://wa.me/601119188492"
               className="hidden sm:flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold transition-all hover:opacity-90"
               style={{ background: C.maroon, color: C.creamLight }}
             >
@@ -715,7 +686,7 @@ function App() {
               </button>
             ))}
             <a
-              href="https://wa.me/60XXXXXXXX"
+              href="https://wa.me/601119188492"
               className="flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold mt-2"
               style={{ background: C.maroon, color: C.creamLight }}
             >
@@ -732,7 +703,7 @@ function App() {
       >
         {/* Decorative geometric pattern overlay */}
         <div className="absolute inset-0 opacity-10" style={{
-          backgroundImage: `repeating-linear-gradient(45deg, ${C.gold} 0, ${C.gold} 1px, transparent 0, transparent 50%)`,
+          backgroundImage: `repeating-linear-gradient(180deg, ${C.gold} 0, ${C.gold} 1px, transparent 0, transparent 50%)`,
           backgroundSize: "20px 20px"
         }} />
  
@@ -748,8 +719,8 @@ function App() {
                 <span className="font-script italic font-normal" style={{ color: C.maroon, fontSize: "1.15em" }}>Your Love Story</span>
               </h1>
               <p className="text-base md:text-lg leading-relaxed mb-8 max-w-md" style={{ color: C.brownMid }}>
-                Beautifully curated wedding favours and gifts personalised, packed with love and delivered to your guests.
-                From RM2.30/pc with full custom design.
+                Beautifully curated wedding favours and gifts — 
+                personalised, packed with love, and delivered to your guests. From RM2.30/pc with full custom design.
               </p>
               <div className="flex flex-wrap gap-3">
                 <button
@@ -775,7 +746,7 @@ function App() {
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgzC8T4ZJU05zt4XQsHZiMEoP1NeMPclIv9aosErNCVuToRape0CgM_Igy&s=10&fit=crop&auto=format",
                 "https://bohtea.com/wp-content/uploads/2017/10/ss-gift-set-items.jpg?w=400&h=280&fit=crop&auto=format",
                 "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=400&h=280&fit=crop&auto=format",
-                "C:\Users\muhda\Downloads\Gemini_Generated_Image_jwb69bjwb69bjwb6.jpg?w=400&h=480&fit=crop&auto=format",
+                "Bamboo Luxe Pen.jpg?w=400&h=480&fit=crop&auto=format",
               ].map((src, i) => (
                 <div
                   key={i}
@@ -791,7 +762,7 @@ function App() {
           {/* Stats strip */}
           <div
   className="grid grid-cols-2 gap-6 mt-12 rounded-2xl p-6"
-  style={{ background: "rgba(59,31,15,0.06)", border: `1px solid ${C.border}` }}
+  style={{ background: "rgba(238, 219, 192, 1)", border: `0px solid ${C.border}`, boxShadow: "0px 6px 12px rgba(59, 31, 15, 0.08)" }}
 >
   {[
     { val: "RM2.30", label: "Starting price per piece" },
