@@ -96,7 +96,12 @@ const WEDDING_FAVOURS = [
     colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
     extra: "Boh Tea Seri Songket Flavours: Earl Grey with Tangerine, Lemon Mandarin, Mango Tea, Lime & Ginger, Passion Fruit Tea, Lychee with Rose",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1762534729117-3096b82d84d8?w=700&h=520&fit=crop&auto=format",
+        img: "premium_flavour_tea.jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "Gemini_Generated_Image_53nq4i53nq4i53nq.jpg?w=900&h=600&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900&h=600&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "bahulu-box",
@@ -523,17 +528,20 @@ function ProductModal({ p, onClose }) {
       style={{ background: "rgba(59,31,15,0.75)", backdropFilter: "blur(4px)" }}
       onClick={onClose}
     >
-      <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl"
+        <div
+        className="relative w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden"
         style={{ background: C.creamLight, border: `1px solid ${C.border}` }}
         onClick={(e) => e.stopPropagation()}
       >
+        
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center text-lg font-bold"
+          className="absolute top-3 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center text-lg font-bold shadow"
           style={{ background: C.maroon, color: C.creamLight }}
           aria-label="Close"
         >✕</button>
+
+        <div className="max-h-[90vh] overflow-y-auto rounded-3xl">
 
         <div className="relative" style={{ background: C.creamMid }}>
           <div className="overflow-hidden" style={{ height: 320 }}>
@@ -634,13 +642,25 @@ function ProductModal({ p, onClose }) {
             Enquire Now
           </a>
         </div>
+        </div>
       </div>
     </div>
   );
 }
 
 function SectionHeader({ tag, title, sub }) {
- 
+  return (
+    <div className="text-center mb-12">
+      <div className="flex items-center justify-center mb-3">
+        <BowIcon size={36} />
+      </div>
+      <p className="text-xs tracking-[0.35em] uppercase mb-2" style={{ color: C.gold, fontFamily: "'Lato', sans-serif" }}>{tag}</p>
+      <h2 className="font-display text-3xl md:text-5xl font-bold mb-3" style={{ color: C.brownDark }}>{title}</h2>
+      {sub && <p className="text-sm md:text-base max-w-xl mx-auto leading-relaxed" style={{ color: C.brownMid }}>{sub}</p>}
+    </div>
+  );
+}
+
 function PriceTag({ label, price }) {
   return (
     <div className="text-center">
@@ -942,7 +962,7 @@ function App() {
           sub="Every piece is thoughtfully curated and custom designed to make your special day unforgettable."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {WEDDING_FAVOURS.map((p) => <ProductCard key={p.id} p={p} />)}
+          {WEDDING_FAVOURS.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
         </div>
       </section>
  
@@ -965,7 +985,7 @@ function App() {
           sub="Practical, beautiful, and personal — self care gifts that go beyond the celebration."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {SELF_CARE.map((p) => <ProductCard key={p.id} p={p} />)}
+         {SELF_CARE.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
         </div>
       </section>
  
@@ -977,7 +997,7 @@ function App() {
           sub="Card holders crafted to be carried every day — a lasting reminder of your beautiful day."
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
-          {LIFESTYLE.map((p) => <ProductCard key={p.id} p={p} />)}
+         {LIFESTYLE.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
         </div>
       </section>
  
@@ -1169,11 +1189,14 @@ function App() {
             </p>
           </div>
         </div>
-      </footer>
+            </footer>
+
+      {/* -- Product Detail Modal -- */}
+      {modalProduct && <ProductModal p={modalProduct} onClose={() => setModalProduct(null)} />}
     </div>
   );
 }
- 
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
 </script>
