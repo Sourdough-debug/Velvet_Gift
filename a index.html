@@ -3,7 +3,7 @@ by DÆNISH
 14/09/2026-->
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-my">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,11 +64,8 @@ const C = {
  
 // ---- Nav links ---------------------------------------------------------
 const NAV = [
-  { label: "Wedding Favours", href: "#wedding-favours" },
-  { label: "Self Care & Essentials", href: "#self-care" },
-  { label: "Lifestyle Essentials", href: "#lifestyle" },
-  { label: "Terms & Shipping", href: "#terms" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Products", href: "#wedding-favours" },
+  { label: "Terms & Shipping", href: "#terms" }
 ];
  
 // ---- Products ----------------------------------------------------------------
@@ -96,11 +93,11 @@ const WEDDING_FAVOURS = [
     colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
     extra: "Boh Tea Seri Songket Flavours: Earl Grey with Tangerine, Lemon Mandarin, Mango Tea, Lime & Ginger, Passion Fruit Tea, Lychee with Rose",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-        img: "premium_flavour_tea.jpg?w=700&h=520&fit=crop&auto=format",
+        img: "images/premium_flavour_tea(1).jpg?w=700&h=520&fit=crop&auto=format",
     gallery: [
-      "Gemini_Generated_Image_53nq4i53nq4i53nq.jpg?w=900&h=600&fit=crop&auto=format",
-      "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900&h=600&fit=crop&auto=format",
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=600&fit=crop&auto=format",
+      "images/premium_flavour_tea(1).jpg?w=700&h=520&fit=crop&auto=format",
+      "images/premium_flavour_tea(2).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/Box_color.jpg?w=900&h=600&fit=crop&auto=format",
     ],
   },
   {
@@ -126,7 +123,13 @@ const WEDDING_FAVOURS = [
     colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1787074627208-add54721a34d?w=700&h=520&fit=crop&auto=format",
+    img: "https://www.tasteatlas.com/images/dishes/2c7aed33b1f14c138bc6bfe6794dfdb6.jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "https://www.tasteatlas.com/images/dishes/2c7aed33b1f14c138bc6bfe6794dfdb6.jpg?w=700&h=520&fit=crop&auto=format",
+      "images/Bahulu(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/Box_color.jpg?w=900&h=600&fit=crop&auto=format",
+      
+    ],
   },
   {
     id: "bahulu-drawstring",
@@ -146,7 +149,12 @@ const WEDDING_FAVOURS = [
     colours: [],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700&h=520&fit=crop&auto=format",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcY6MFI85ZR4CK5_SRfNuYNzDhfhiTeM_echWnpqLZIikLoyoZhBqJ1dQU&s=10?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcY6MFI85ZR4CK5_SRfNuYNzDhfhiTeM_echWnpqLZIikLoyoZhBqJ1dQU&s=10?w=700&h=520&fit=crop&auto=format",
+      "images/Bahulu(2).jpg?w=900&h=600&fit=crop&auto=format",
+      
+    ],
   },
   {
     id: "kapit-box",
@@ -171,7 +179,12 @@ const WEDDING_FAVOURS = [
     colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
     extra: "Nyonya Kapit Flavours: Chocolate / Peanut Butter",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1773507119542-b7d5b3d62105?w=700&h=520&fit=crop&auto=format",
+    img: "images/kapit(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/kapit(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/kapit(2).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/Box_color.jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "choc-cookies",
@@ -191,7 +204,12 @@ const WEDDING_FAVOURS = [
     colours: [],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1733515613004-2d3b073183d6?w=700&h=520&fit=crop&auto=format",
+    img: "https://i.pinimg.com/474x/99/21/a0/9921a09d78f890ce0380ff5fd6004eec.jpg?alt=cookies&w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/cookies(3).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/cookies(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/cookies(2).png?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "choc-bar-tea",
@@ -213,7 +231,11 @@ const WEDDING_FAVOURS = [
     colours: [],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1674620213535-9b2a2553ef40?w=700&h=520&fit=crop&auto=format",
+    img: "images/choc_tea(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/choc_tea(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/choc_tea(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "envelope-tea",
@@ -234,7 +256,7 @@ const WEDDING_FAVOURS = [
     colours: [],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1762534729117-3096b82d84d8?w=700&h=520&fit=crop&auto=format",
+    img: "https://tarissa.in/cdn/shop/files/51NSICbUCHL.jpg?v=1715850934?w=700&h=520&fit=crop&auto=format",
   },
   {
     id: "premium-envelope-tea",
@@ -257,6 +279,10 @@ const WEDDING_FAVOURS = [
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
     img: "https://images.unsplash.com/photo-1773507119542-b7d5b3d62105?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/premium_envelope_tea(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/premium_envelope_tea(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
 ];
  
@@ -264,7 +290,7 @@ const SELF_CARE = [
   {
     id: "nail-clipper",
     name: "Nail Clipper",
-    tagline: "A perfect gift for all",
+    tagline: "A useful gift for all",
     price500: "RM2.70",
     price100: "RM2.90",
     priceLabel500: "Above 500pcs",
@@ -279,7 +305,11 @@ const SELF_CARE = [
     colours: ["Rabbit Pink", "Rabbit Beige", "Ear Pink", "Ear Beige", "Candy Pink", "Candy Beige", "Bear Pink", "Bear Beige", "Cherry Pink", "Cherry Beige", "Strawberry Pink", "Strawberry Beige", "Ribbon Pink", "Ribbon Beige"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1678695371240-fa8bce9a3bfa?w=700&h=520&fit=crop&auto=format",
+    img: "images/nail_clipper(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/nail_clipper(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/nail_clipper(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "nail-clipper-pillow",
@@ -300,7 +330,11 @@ const SELF_CARE = [
     colours: ["Rabbit Pink", "Rabbit Beige", "Ear Pink", "Ear Beige", "Candy Pink", "Candy Beige", "Bear Pink", "Bear Beige", "Cherry Pink", "Cherry Beige", "Strawberry Pink", "Strawberry Beige", "Ribbon Pink", "Ribbon Beige"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1554057009-c6911ad8ef2c?w=700&h=520&fit=crop&auto=format",
+    img: "images/nail_clipperpillow(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/nail_clipperpillow(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/nail_clipperpillow(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "manicure-satin",
@@ -321,7 +355,11 @@ const SELF_CARE = [
     colours: ["Blue", "Mint Green", "Peach", "Lilac"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1678444120788-0c7933538a48?w=700&h=520&fit=crop&auto=format",
+    img: "images/manicure_set(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/manicure_set(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/manicure_set(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "manicure-set",
@@ -341,7 +379,11 @@ const SELF_CARE = [
     colours: ["Blue", "Mint Green", "Peach", "Lilac"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1678695371240-fa8bce9a3bfa?w=700&h=520&fit=crop&auto=format",
+    img: "images/manicure_set(3).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/manicure_set(3).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/manicure_set(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "car-perfume",
@@ -361,7 +403,11 @@ const SELF_CARE = [
     colours: [],
     extra: "Available Scents: Raudhah, Flora, Lavender, Bubble Gum, Honey Dew, Downy",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1773507119542-b7d5b3d62105?w=700&h=520&fit=crop&auto=format",
+    img: "images/car_perfume(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/car_perfume(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/car_perfume(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "cosmetic-bag",
@@ -382,7 +428,11 @@ const SELF_CARE = [
     colours: ["Sky Blue", "Champaigne", "Beige", "Soft Pink"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1787074627208-add54721a34d?w=700&h=520&fit=crop&auto=format",
+    img: "images/cosmetic_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/cosmetic_bag(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/cosmetic_bag(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
   {
     id: "cosmetic-bag-satin",
@@ -404,7 +454,7 @@ const SELF_CARE = [
     colours: ["Sky Blue", "Champaigne", "Beige", "Soft Pink"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1733515613004-2d3b073183d6?w=700&h=520&fit=crop&auto=format",
+    img: "images/cosmetic_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
   },
   {
     id: "hand-cream",
@@ -426,7 +476,11 @@ const SELF_CARE = [
     colours: [],
     extra: "Available for pickup / delivery / postage",
     note: "Customers are advised to place orders at least ONE (1) month prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1554057009-c6911ad8ef2c?w=700&h=520&fit=crop&auto=format",
+    img: "handCream(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "handCream(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "handCream(2).png?w=900&h=600&fit=crop&auto=format"
+    ],
   },
 ];
  
@@ -438,7 +492,7 @@ const LIFESTYLE = [
     price500: "RM3.80",
     price100: "RM3.90",
     priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
+    priceLabel00: "20pcs - 499pcs",
     includes: [
       "Card Holder (10.2x8.2cm)",
       "Paper Sleeve (custom design on sleeve)",
@@ -446,7 +500,7 @@ const LIFESTYLE = [
       "Packaging",
     ],
     details: [],
-    colours: ["Grey", "Black", "Red", "Navy", "Light Blue", "Teal", "Tan", "Brown"],
+    colours: ["Grey", "Black", "Red", "Dark Blue", "Ice Blue", "Teal", "Tan", "Brown"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
     img: "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=700&h=520&fit=crop&auto=format",
@@ -466,10 +520,10 @@ const LIFESTYLE = [
       "Packaging",
     ],
     details: [],
-    colours: ["Grey", "Black", "Red", "Navy", "Light Blue", "Teal", "Tan", "Brown"],
+    colours: ["Grey", "Black", "Red", "Dark Blue", "Ice Blue", "Teal", "Tan", "Brown"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1628483211662-9bcc692c46dc?w=700&h=520&fit=crop&auto=format",
+    img: "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=700&h=520&fit=crop&auto=format",
   },
   {
     id: "card-holder-satin",
@@ -487,12 +541,364 @@ const LIFESTYLE = [
       "Packaging",
     ],
     details: [],
-    colours: ["Grey", "Black", "Red", "Navy", "Light Blue", "Teal", "Tan", "Brown"],
+    colours: ["Grey", "Black", "Red", "Dark Blue", "Ice Blue", "Teal", "Tan", "Brown"],
     extra: "",
     note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=700&h=520&fit=crop&auto=format",
+    img: "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/card_holder_wallet(1).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
+  },
+  {
+    id: "matte-pen",
+    name: "Matte Pen",
+    tagline: "Every great story begins with a single word.",
+    price500: "RM2.80",
+    price100: "RM2.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Ball Pen (1.0mm)",
+      "Leather Pen Strap",
+      "Engraving (on leather strap)",
+      "Packaging",
+    ],
+    details: [],
+    colours: ["Tan", "Beige", "Cream", "Dark Blue", "Dark Brown", "Olive Green"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/matte_pen(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/matte_pen(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
+  },
+  {
+    id: "shopping-bag",
+    name: "Shopping Bag",
+    tagline: "Take home a memory, wrapped with love",
+    price500: "RM3.70",
+    price100: "RM3.80",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Shopping Bag",
+      "DTF Sticker",
+      "Packaging"
+    ],
+    details: [],
+    colours: ["Pink", "Dark Blue", "Black", "Gray", "Red", "Light Terquoise"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/shopping_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/shopping_bag(1).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
+  },
+  {
+    id: "shopping-bag-with-satin-drawstring",
+    name: "Shopping Bag with Satin Drawstring",
+    tagline: "Take home a memory, wrapped with love.",
+    price500: "RM4.70",
+    price100: "RM4.80",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Shopping Bag",
+      "DTF Sticker (custom design)",
+      "Satin Drawstring (10x15cm)",
+      "Tag Card/DTF Sticker",
+      "Packaging"
+    ],
+    details: [],
+    colours: ["Pink", "Dark Blue", "Black", "Gray", "Red", "Light Terquoise"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/shopping_bag(3).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/shopping_bag(3).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
+  },
+  {
+    id: "coffee-cup",
+    name: "Coffee Cup",
+    tagline: "A Practical Gift for a coffee lover",
+    price500: "RM10.90",
+    price100: "RM11.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Stainless Steel Coffee Cup (350ml)", 
+      "Engraving/UV Print (on cup)", 
+      "Box (white)", 
+      "Packaging"
+    ],
+    details: [],
+    colours: ["Tan", "Blue", "Black"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/coffee_cup(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/coffee_cup(1).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
+  },
+  {
+    id: "canvas-zipper-bag",
+    name: "Canvas Zipper Bag",
+    tagline: "Take home a memory, wrapped with love",
+    price500: "RM4.20",
+    price100: "RM4.30",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Canvas Pouch Zipper Bag", 
+      "Paper Sleeve", 
+      "DTF Sticker (custom design)", 
+      "Packaging"
+    ],
+    details: [],
+    colours: ["Tan", "Beige", "Cream", "Dark Blue", "Dark Brown", "Olive Green"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "canvas_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/canvas_bag(1).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
   },
 ];
+const PERSONALISED = [
+  {
+    id: "bamboo-luxe-pen",
+    name: "Bamboo Luxe Pen",
+    tagline: "Crafted with love, gifted with gratitude",
+    price500: "RM6.80",
+    price100: "RM6.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Bamboo Ball Pen (0.5mm)", 
+      "Pen Box", 
+      "Engraving (on Pen)", 
+      "Packaging"
+    ],
+    details: [],
+    colours: [""],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/Bamboo_Luxe_Pen(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "bamboo-luxe-pen-case",
+    name: "Bamboo Luxe Pen with Case",
+    tagline: "Crafted with love, gifted with gratitude",
+    price500: "RM14.80",
+    price100: "RM15.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Bamboo Ball Pen", 
+      "Bamboo Pen Case", 
+      "Engraving (on pen&case)", 
+      "Packaging"
+    ],
+    details: [],
+    colours: [""],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/Bamboo_Luxe_Pen(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+];  
+const VIP = [
+  {
+    id: "cutlery-set-exclusive",
+    name: "Cutlery Set Exclusive",
+    tagline: "Crafted with love, gifted with gratitude",
+    price500: "RM8.80",
+    price100: "RM8.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Cutlery (spoon, fork, chopstick)", 
+      "Cutlery Case", 
+      "Box", 
+      "Packaging"
+    ],
+    details: [],
+    colours: [""],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/cutlery(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "mini-thermos",
+    name: "Mini Thermos",
+    tagline: "A Practical Gift with a Touch of Luxury",
+    price500: "RM12.90",
+    price100: "RM13.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Mini Thermos (350ml)", 
+      "Engraving (on thermos)", 
+      "Box", 
+      "Packaging"
+    ],
+    details: [""],
+    colours: ["Black", "Cream", "Green", "Rosegold"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/mini_thermos(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "portable-handheld-fan",
+    name: "Portable Handheld Fan",
+    tagline: "Your Perfect Companion for Every Moment.",
+    price500: "RM13.90",
+    price100: "RM14.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Portable Handheld Fan (high speed, 5000mah)", 
+      "UV Dtf Sticker (on fan)", 
+      "Box", 
+      "Packaging"
+    ],
+    details: [""],
+    colours: ["Black", "White", "Dark Blue", "Pink"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "mini_fan(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/mini_fan(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/mini_fan(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
+  },
+  {
+    id: "mini-portable-umbrella",
+    name: "Mini Portable Umbrella",
+    tagline: "Carry Confidence, Whatever the Weather.",
+    price500: "RM17.90",
+    price100: "RM18.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Portable Umbrella with Case", 
+      "UV Dtf Sticker (on Casing)", 
+      "Box", 
+      "Packaging"
+    ],
+    details: [""],
+    colours: ["Pink", "Purple","White", "Red",  "Gray", "Light Blue", "Green", "Dark Blue"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "mini_umbrella(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/mini_umbrella(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/mini_umbrella(2).jpg?w=900&h=600&fit=crop&auto=format&object-fit:scale-down",
+    ],
+  },
+  {
+    id: "mini-tumbler",
+    name: "Mini Tumbler",
+    tagline: "A Practical Gift with a Touch of Luxury",
+    price500: "RM17.90",
+    price100: "RM18.90",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "10pcs - 499pcs",
+    includes: [
+      "Mini Tumbler (200ml)", 
+      "Engraving (on tumbler)", 
+      "Box (white)", 
+      "Engrave / UV Dtf",
+      "Packaging"
+    ],
+    details: [""],
+    colours: ["Pink", "Purple","White", "Red",  "Gray", "Light Blue", "Green", "Dark Blue"],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "mini_tumbler(1).jpg?w=700&h=520&fit=crop&auto=format",
+    gallery: [
+      "images/mini_tumbler(1).jpg?w=900&h=600&fit=crop&auto=format",
+      "images/mini_tumbler(2).jpg?w=900&h=600&fit=crop&auto=format",
+    ],
+  },
+]  
+const KIDS = [
+  {
+    id: "plushie",
+    name: "Plushie",
+    tagline: "Designed to bring warmth, comfort and a touch of joy",
+    price500: "RM2.90",
+    price100: "RM3.00",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Plushie (Blind pack)",
+      "Seal Pack(Packaging)"
+    ],
+    details: ["Lotso", "Croissant", "Duck", "Lemon", "Fries", "Star", "Bread", "Garfield"],
+    colours: [""],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/plushie(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "squishy",
+    name: "Squishy",
+    tagline: "A fun little squeeze for everyone!",
+    price500: "RM2.90",
+    price100: "RM3.00",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Squishy (random)",
+      "Blind Pack",
+      "Packaging"
+    ],
+    details: ["Strawberry", "Banana", "Oreo", "Cheese Cat"],
+    colours: [""],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/squishy(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "keychain-magnetic-ball",
+    name: "Keychain Magnetic Ball",
+    tagline: "Fun, colourful & interactive toys for endless playtime!",
+    price500: "RM2.90",
+    price100: "RM3.00",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Magnetic Ball Board (random)",
+      "Blind Pack",
+      "Packaging"
+    ],
+    details: ["Cinnamoroll", "Mymelody", "Kuromi", "Capyabara"],
+    colours: [""],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/keychain_magnetic_ball(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+  {
+    id: "mini-hand-biting-croc",
+    name: "Mini Hand Biting Croc",
+    tagline: "Fun, colourful & interactive toys for endless playtime!",
+    price500: "RM2.90",
+    price100: "RM3.00",
+    priceLabel500: "Above 500pcs",
+    priceLabel100: "20pcs - 499pcs",
+    includes: [
+      "Croco toy(random)",
+      "Blind Pack",
+      "Packaging"
+    ],
+    details: ["Green", "Blue", "Light Green"],
+    colours: [""],
+    extra: "",
+    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    img: "images/croco_toy(1).jpg?w=700&h=520&fit=crop&auto=format",
+  },
+]
  
 // ---- Components ---------------------------------------------------------------
 function BowIcon({ size = 32 }) {
@@ -529,7 +935,7 @@ function ProductModal({ p, onClose }) {
       onClick={onClose}
     >
         <div
-        className="relative w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden"
+        className="relative w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden mx-2 sm:mx-0"
         style={{ background: C.creamLight, border: `1px solid ${C.border}` }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -544,7 +950,7 @@ function ProductModal({ p, onClose }) {
         <div className="max-h-[90vh] overflow-y-auto rounded-3xl">
 
         <div className="relative" style={{ background: C.creamMid }}>
-          <div className="overflow-hidden" style={{ height: 320 }}>
+          <div className="overflow-hidden" style={{ inlineSize: "100%", blockSize: "400px" }}>
             <img
               src={gallery[slide]}
               alt={`${p.name} view ${slide + 1}`}
@@ -555,7 +961,7 @@ function ProductModal({ p, onClose }) {
             <>
               <button
                 onClick={prev}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shadow"
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shadow"
                 style={{ background: "rgba(251,245,236,0.9)", color: C.brownDark }}
                 aria-label="Previous"
               >‹</button>
@@ -584,15 +990,15 @@ function ProductModal({ p, onClose }) {
           <p className="font-script italic text-base mb-1" style={{ color: C.gold }}>{p.tagline}</p>
           <h3 className="font-display font-bold text-2xl md:text-3xl mb-4" style={{ color: C.brownDark }}>{p.name}</h3>
 
-          <div className="flex flex-wrap gap-6 justify-around mb-6 p-4 rounded-2xl" style={{ background: C.creamMid }}>
+          <div className="flex flex-wrap gap-4 sm:gap-6 justify-around mb-6 p-3 sm:p-4 rounded-2xl" style={{ background: C.creamMid }}>
             <div className="text-center">
               <p className="text-xs tracking-wide mb-1 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel500}</p>
-              <p className="font-display text-3xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price500}<span className="text-base font-bold">/pc</span></p>
+              <p className="font-display text-xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price500}<span className="text-base font-bold">/pc</span></p>
             </div>
             <div className="w-px" style={{ background: C.border }} />
             <div className="text-center">
               <p className="text-xs tracking-wide mb-1 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel100}</p>
-              <p className="font-display text-3xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price100}<span className="text-base font-bold">/pc</span></p>
+              <p className="font-display text-xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price100}<span className="text-base font-bold">/pc</span></p>
             </div>
           </div>
 
@@ -655,7 +1061,7 @@ function SectionHeader({ tag, title, sub }) {
         <BowIcon size={36} />
       </div>
       <p className="text-xs tracking-[0.35em] uppercase mb-2" style={{ color: C.gold, fontFamily: "'Lato', sans-serif" }}>{tag}</p>
-      <h2 className="font-display text-3xl md:text-5xl font-bold mb-3" style={{ color: C.brownDark }}>{title}</h2>
+      <h2 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold mb-3" style={{ color: C.brownDark }}>{title}</h2>
       {sub && <p className="text-sm md:text-base max-w-xl mx-auto leading-relaxed" style={{ color: C.brownMid }}>{sub}</p>}
     </div>
   );
@@ -723,7 +1129,7 @@ function ProductCard({ p, onOpen }) {
             <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel500}</p>
             <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{p.price500}<span className="text-xs font-bold">/pc</span></p>
           </div>
-          <div className="w-px h-10" style={{ background: C.border }} />
+          <div className="hidden sm:block w-px" style={{ background: C.border }} />
           <div className="text-center">
             <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel100}</p>
             <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{p.price100}<span className="text-xs font-bold">/pc</span></p>
@@ -774,7 +1180,7 @@ function App() {
         <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
           {/* Logo */}
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex flex-col items-start">
-            <span className="font-display font-bold text-2xl leading-none" style={{ color: C.brownDark }}>VELVET GIFT</span>
+            <span className="font-serif font-bold text-2xl leading-none" style={{ color: C.brownDark }}>VELVET GIFT</span>
             <span className="text-xs tracking-[0.2em] leading-none mt-0.5" style={{ color: C.gold }}>EXCLUSIVE WEDDING GIFT</span>
           </button>
  
@@ -784,7 +1190,7 @@ function App() {
               <button
                 key={link.label}
                 onClick={() => scrollTo(link.href)}
-                className="px-4 py-2 text-sm rounded-full transition-all hover:opacity-80"
+                className="px-4 py-2 text-sm rounded-full transition-all hover:opacity-8"
                 style={{ color: C.brownDark }}
               >
                 {link.label}
@@ -858,9 +1264,9 @@ function App() {
                 <BowIcon size={60} />
               </div>
               <p className="text-xs tracking-[0.4em] uppercase mb-3 font-semibold" style={{ color: C.gold }}>Exclusive Wedding Favours</p>
-              <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight mb-4" style={{ color: C.brownDark }}>
+              <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-4" style={{ color: C.brownDark }}>
                 Gifts That Tell<br />
-                <span className="font-script italic font-normal" style={{ color: C.maroon, fontSize: "1.15em" }}>Your Love Story</span>
+                <span className="font-script italic font-bold" style={{ color: C.maroon, fontSize: "1.15em" }}>Your Love Story</span>
               </h1>
               <p className="text-base md:text-lg leading-relaxed mb-8 max-w-md" style={{ color: C.brownMid }}>
                 Beautifully curated wedding favours and gifts — 
@@ -890,12 +1296,12 @@ function App() {
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgzC8T4ZJU05zt4XQsHZiMEoP1NeMPclIv9aosErNCVuToRape0CgM_Igy&s=10&fit=crop&auto=format",
                 "https://bohtea.com/wp-content/uploads/2017/10/ss-gift-set-items.jpg?w=400&h=280&fit=crop&auto=format",
                 "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=400&h=280&fit=crop&auto=format",
-                "Bamboo Luxe Pen.jpg?w=400&h=480&fit=crop&auto=format",
+                "images/Bamboo_Luxe_Pen(1).jpg?w=400&h=480&fit=crop&auto=format",
               ].map((src, i) => (
                 <div
                   key={i}
-                  className={`overflow-hidden rounded-2xl shadow-md ${i === 0 || i === 3 ? "row-span-1" : ""}`}
-                  style={{ background: C.creamMid, height: i % 2 === 0 ? 220 : 160 }}
+                  className={"overflow-hidden rounded-2xl shadow-md h-[140px] sm:h-[180px] md:h-[220px]"}
+                  style={{ background: C.creamMid }}
                 >
                   <img src={src} alt="Wedding favour" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
                 </div>
@@ -905,7 +1311,7 @@ function App() {
  
           {/* Stats strip */}
           <div
-  className="grid grid-cols-2 gap-6 mt-12 rounded-2xl p-6"
+  className="grid grid-cols-2 gap-4 sm:gap-6 mt-10 sm:mt-12 rounded-2xl p-4 sm:p-6"
   style={{ background: "rgba(238, 219, 192, 1)", border: `0px solid ${C.border}`, boxShadow: "0px 6px 12px rgba(59, 31, 15, 0.08)" }}
 >
   {[
@@ -914,7 +1320,7 @@ function App() {
   ].map((s) => (
     <div key={s.label} className="text-center">
       <p
-        className="font-display font-bold text-xl md:text-2xl"
+        className="font-display font-bold text-lg sm:text-xl md:text-2xl"
         style={{ color: C.maroon }}
       >
         {s.val}
@@ -932,17 +1338,21 @@ function App() {
       </section>
  
       {/* -- Category Tabs -- */}
+      
       <div className="sticky z-40" style={{ top: 64, background: C.cream, borderBottom: `1px solid ${C.border}` }}>
         <div className="max-w-6xl mx-auto px-4 flex overflow-x-auto" style={{ scrollbarWidth: "none" }}>
           {[
             { key: "wedding", label: "Wedding Favours", href: "#wedding-favours" },
             { key: "selfcare", label: "Self Care & Essentials", href: "#self-care" },
             { key: "lifestyle", label: "Lifestyle Essentials", href: "#lifestyle" },
+            { key: "personalised", label: "Personalised Keepsakes", href: "#personalised" },
+            { key: "vip", label: "VIP Collection", href: "#vip" },
+            { key: "kids", label: "Kids Collection", href: "#kids" },
           ].map((tab) => (
             <button
               key={tab.key}
               onClick={() => { setActiveTab(tab.key); scrollTo(tab.href); }}
-              className="flex-shrink-0 px-5 py-4 text-sm font-semibold border-b-2 transition-all"
+              className="flex-shrink-0 px-5 py-4 text-sm font-semibold border-b-2 px-5 py-4 text-sm transition-all hover:opacity-70"
               style={{
                 borderColor: activeTab === tab.key ? C.maroon : "transparent",
                 color: activeTab === tab.key ? C.maroon : C.brownMid,
@@ -998,6 +1408,42 @@ function App() {
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
          {LIFESTYLE.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
+        </div>
+      </section>
+
+      {/* -- PERSONALIZED KEEPSAKES -- */}
+      <section id="personalised" className="py-16 max-w-6xl mx-auto px-4">
+        <SectionHeader
+          tag="Personalised Keepsakes"
+          title="Gifts They'll Use Every Day"
+          sub="Custom-designed keepsakes that reflect your unique style and memories."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+         {PERSONALISED.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
+        </div>
+      </section>
+
+      {/* -- VIP COLLECTION -- */}
+      <section id="vip" className="py-16 max-w-6xl mx-auto px-4">
+        <SectionHeader
+          tag="VIP Collection"
+          title="Exclusive Gifts for Special Occasions"
+          sub="Premium items designed for those who appreciate the finer things."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+         {VIP.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
+        </div>
+      </section>
+
+      {/* -- KIDS COLLECTION -- */}
+      <section id="kids" className="py-16 max-w-6xl mx-auto px-4">
+        <SectionHeader
+          tag="Kids Collection"
+          title="Special made for Gen Alpha"
+          sub="Personalised gifts that are fun, practical, and memorable for the little ones."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+         {KIDS.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
         </div>
       </section>
  
@@ -1119,6 +1565,7 @@ function App() {
               href="https://wa.me/601119188492"
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold uppercase tracking-widest transition-all hover:opacity-90 shadow-lg"
               style={{ background: C.goldLight, color: C.brownDark }}
+              
             >
               💬 WhatsApp Now
             </a>
