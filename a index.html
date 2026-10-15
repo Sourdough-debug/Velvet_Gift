@@ -1,55 +1,50 @@
-<!--Website Velvet Gift
-by DÆNISH
-14/09/2026-->
-
 <!DOCTYPE html>
-<html lang="en-my">
+<!-- Website Velvet Gift by DÆNISH · 14/09/2026 -->
+<html lang="en-MY">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Velvet Gift - Exclusive Wedding Favours</title>
- 
-<!-- Fonts -->
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600;700&family=Playfair+Display:wght@500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
- 
-<!-- Tailwind (Play CDN - compiles utility classes in the browser, no build step needed) -->
+
+<!-- Tailwind config must run BEFORE the Tailwind script -->
 <script>
-  // Must run BEFORE the Tailwind script tag loads, so it picks up the custom font names
-  window.tailwind = window.tailwind || {};
-  tailwind = { config: {
-    theme: {
-      extend: {
-        fontFamily: {
-          display: ["'Playfair Display'", "serif"],
-          script: ["'Dancing Script'", "cursive"],
+  window.tailwind = {
+    config: {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["'Playfair Display'", "serif"],
+            script: ["'Dancing Script'", "cursive"],
+          },
         },
       },
     },
-  }};
+  };
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
- 
-<!-- React 18 + ReactDOM 18 (UMD builds - expose global React / ReactDOM, no bundler required) -->
-<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
- 
-<!-- Babel standalone - compiles the JSX below in the browser -->
-<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
- 
+
+<!-- React 18 (production builds) + Babel for in-browser JSX -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
+
 <style>
   body { margin: 0; }
+  html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
- 
+
 <div id="root"></div>
- 
+
 <script type="text/babel" data-presets="react">
 const { useState, useEffect } = React;
- 
-// ---- Brand colours ------------------------------------------------------------
+
+// ---- Brand colours ----
 const C = {
   cream: "#F5EAD8",
   creamLight: "#FBF5EC",
@@ -61,1021 +56,456 @@ const C = {
   goldLight: "#E8D5A3",
   border: "#D4BA97",
 };
- 
-// ---- Nav links ---------------------------------------------------------
+
+const WHATSAPP = "https://wa.me/601119188492";
+const PLACEHOLDER = "images/placeholder.jpg";
+
+// ---- Shared text ----
+const NOTE_2M = "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date";
+const NOTE_1M = "Customers are advised to place orders at least ONE (1) month prior to the delivery date";
+const L500 = "Above 500pcs";
+const L100 = "100pcs - 499pcs";
+const L20 = "20pcs - 499pcs";
+const L10 = "10pcs - 499pcs";
+const BOX_COLOURS = ["Green", "Champagne", "Maroon", "Navy Blue"];
+const NAIL_COLOURS = ["Rabbit Pink", "Rabbit Beige", "Ear Pink", "Ear Beige", "Candy Pink", "Candy Beige", "Bear Pink", "Bear Beige", "Cherry Pink", "Cherry Beige", "Strawberry Pink", "Strawberry Beige", "Ribbon Pink", "Ribbon Beige"];
+const MANICURE_COLOURS = ["Blue", "Mint Green", "Peach", "Lilac"];
+const BAG_COLOURS = ["Sky Blue", "Champagne", "Beige", "Soft Pink"];
+const CARD_COLOURS = ["Grey", "Black", "Red", "Dark Blue", "Ice Blue", "Teal", "Tan", "Brown"];
+const EARTH_COLOURS = ["Tan", "Beige", "Cream", "Dark Blue", "Dark Brown", "Olive Green"];
+const SHOP_COLOURS = ["Pink", "Dark Blue", "Black", "Gray", "Red", "Light Turquoise"];
+const UMBRELLA_COLOURS = ["Pink", "Purple", "White", "Red", "Gray", "Light Blue", "Green", "Dark Blue"];
+
+// ---- Nav links ----
 const NAV = [
   { label: "Products", href: "#wedding-favours" },
-  { label: "Terms & Shipping", href: "#terms" }
+  { label: "Terms & Shipping", href: "#terms" },
+  { label: "Contact", href: "#contact" },
 ];
- 
-// ---- Products ----------------------------------------------------------------
+
+const TABS = [
+  { key: "wedding", label: "Wedding Favours", href: "#wedding-favours" },
+  { key: "selfcare", label: "Self Care & Essentials", href: "#self-care" },
+  { key: "lifestyle", label: "Lifestyle Essentials", href: "#lifestyle" },
+  { key: "personalised", label: "Personalised Keepsakes", href: "#personalised" },
+  { key: "vip", label: "VIP Collection", href: "#vip" },
+  { key: "kids", label: "Kids Collection", href: "#kids" },
+];
+
+// ---- Products ----
+// NOTE: images from other websites (tasteatlas, pinimg, tarissa, gstatic, unsplash)
+// can break at any time. Download them into your /images folder and replace the links.
 const WEDDING_FAVOURS = [
   {
     id: "premium-tea-sugar",
     name: "Premium Tea & Sugar",
     tagline: "A perfect blend of tea",
-    price500: "RM2.30",
-    price100: "RM2.40",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Floral Box",
-      "Songket Tea Sachet (1pc)",
-      "Gold Blend Tea Sachet (1pc)",
-      "Sugar Sachet (1pc)",
-      "Tag Card (custom design)",
-      "Packaging",
-    ],
-    details: [
-      "Box Size: 7x7x7cm",
-      "Tag Card Size: 3.5x4.5cm",
-    ],
-    colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
+    price500: "RM2.30", price100: "RM2.40", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Floral Box", "Songket Tea Sachet (1pc)", "Gold Blend Tea Sachet (1pc)", "Sugar Sachet (1pc)", "Tag Card (custom design)", "Packaging"],
+    details: ["Box Size: 7x7x7cm", "Tag Card Size: 3.5x4.5cm"],
+    colours: BOX_COLOURS,
     extra: "Boh Tea Seri Songket Flavours: Earl Grey with Tangerine, Lemon Mandarin, Mango Tea, Lime & Ginger, Passion Fruit Tea, Lychee with Rose",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-        img: "images/premium_flavour_tea(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/premium_flavour_tea(1).jpg?w=700&h=520&fit=crop&auto=format",
-      "images/premium_flavour_tea(2).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/Box_color.jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    note: NOTE_2M,
+    img: "images/premium_flavour_tea(1).jpg",
+    gallery: ["images/premium_flavour_tea(1).jpg", "images/premium_flavour_tea(2).jpg", "images/Box_color.jpg"],
   },
   {
     id: "bahulu-box",
     name: "Bahulu in the Box",
     tagline: "Traditional goodness, beautifully packed",
-    price500: "RM2.40",
-    price100: "RM2.50",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Floral Box",
-      "Bahulu (3pcs)",
-      "Tea Sachet (1pc)",
-      "Sugar Sachet (1pc)",
-      "Tag Card (custom design)",
-      "Packaging",
-    ],
-    details: [
-      "Box Size: 7x7x7cm",
-      "Tag Card Size: 3.5x4.5cm",
-    ],
-    colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://www.tasteatlas.com/images/dishes/2c7aed33b1f14c138bc6bfe6794dfdb6.jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "https://www.tasteatlas.com/images/dishes/2c7aed33b1f14c138bc6bfe6794dfdb6.jpg?w=700&h=520&fit=crop&auto=format",
-      "images/Bahulu(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/Box_color.jpg?w=900&h=600&fit=crop&auto=format",
-      
-    ],
+    price500: "RM2.40", price100: "RM2.50", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Floral Box", "Bahulu (3pcs)", "Tea Sachet (1pc)", "Sugar Sachet (1pc)", "Tag Card (custom design)", "Packaging"],
+    details: ["Box Size: 7x7x7cm", "Tag Card Size: 3.5x4.5cm"],
+    colours: BOX_COLOURS,
+    note: NOTE_2M,
+    img: "https://www.tasteatlas.com/images/dishes/2c7aed33b1f14c138bc6bfe6794dfdb6.jpg",
+    gallery: ["https://www.tasteatlas.com/images/dishes/2c7aed33b1f14c138bc6bfe6794dfdb6.jpg", "images/Bahulu(1).jpg", "images/Box_color.jpg"],
   },
   {
     id: "bahulu-drawstring",
     name: "Bahulu & Drawstrings",
     tagline: "A touch of tradition, a keepsake to treasure",
-    price500: "RM2.30",
-    price100: "RM2.40",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Canvas Drawstring (10x15cm)",
-      "Mini Bahulu (3pcs)",
-      "Design (Stamping on Drawstring)",
-      "Packaging",
-    ],
-    details: [],
-    colours: [],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcY6MFI85ZR4CK5_SRfNuYNzDhfhiTeM_echWnpqLZIikLoyoZhBqJ1dQU&s=10?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcY6MFI85ZR4CK5_SRfNuYNzDhfhiTeM_echWnpqLZIikLoyoZhBqJ1dQU&s=10?w=700&h=520&fit=crop&auto=format",
-      "images/Bahulu(2).jpg?w=900&h=600&fit=crop&auto=format",
-      
-    ],
+    price500: "RM2.30", price100: "RM2.40", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Canvas Drawstring (10x15cm)", "Mini Bahulu (3pcs)", "Design (Stamping on Drawstring)", "Packaging"],
+    note: NOTE_2M,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcY6MFI85ZR4CK5_SRfNuYNzDhfhiTeM_echWnpqLZIikLoyoZhBqJ1dQU&s=10",
+    gallery: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcY6MFI85ZR4CK5_SRfNuYNzDhfhiTeM_echWnpqLZIikLoyoZhBqJ1dQU&s=10", "images/Bahulu(2).jpg"],
   },
   {
     id: "kapit-box",
     name: "Kapit in the Box",
     tagline: "Traditional goodness, beautifully packed",
-    price500: "RM2.50",
-    price100: "RM2.60",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Floral Box",
-      "Nyonya Kapit (1pc)",
-      "Tea Sachet (1pc)",
-      "Sugar Sachet (1pc)",
-      "Tag Card (custom design)",
-      "Packaging",
-    ],
-    details: [
-      "Box Size: 7x7x7cm",
-      "Tag Card Size: 3.5x4.5cm",
-    ],
-    colours: ["Green", "Champagne", "Maroon", "Navy Blue"],
+    price500: "RM2.50", price100: "RM2.60", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Floral Box", "Nyonya Kapit (1pc)", "Tea Sachet (1pc)", "Sugar Sachet (1pc)", "Tag Card (custom design)", "Packaging"],
+    details: ["Box Size: 7x7x7cm", "Tag Card Size: 3.5x4.5cm"],
+    colours: BOX_COLOURS,
     extra: "Nyonya Kapit Flavours: Chocolate / Peanut Butter",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/kapit(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/kapit(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/kapit(2).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/Box_color.jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    note: NOTE_2M,
+    img: "images/kapit(1).jpg",
+    gallery: ["images/kapit(1).jpg", "images/kapit(2).jpg", "images/Box_color.jpg"],
   },
   {
     id: "choc-cookies",
     name: "Mini Chocolate Chip Cookies",
     tagline: "Baked specially for you",
-    price500: "RM2.50",
-    price100: "RM2.60",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Canvas Drawstring (10x15cm)",
-      "Mini Chocolate Chip Cookies (1 pack - 5-6pcs)",
-      "Design (Stamping on Drawstring)",
-      "Packaging",
-    ],
-    details: [],
-    colours: [],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://i.pinimg.com/474x/99/21/a0/9921a09d78f890ce0380ff5fd6004eec.jpg?alt=cookies&w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/cookies(3).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/cookies(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/cookies(2).png?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM2.50", price100: "RM2.60", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Canvas Drawstring (10x15cm)", "Mini Chocolate Chip Cookies (1 pack - 5-6pcs)", "Design (Stamping on Drawstring)", "Packaging"],
+    note: NOTE_2M,
+    img: "https://i.pinimg.com/474x/99/21/a0/9921a09d78f890ce0380ff5fd6004eec.jpg",
+    gallery: ["images/cookies(3).jpg", "images/cookies(1).jpg", "images/cookies(2).png"],
   },
   {
     id: "choc-bar-tea",
     name: "Chocolate Bar & Tea",
     tagline: "Sweet treats and Tea, a perfect little combo",
-    price500: "RM2.30",
-    price100: "RM2.40",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Canvas Drawstring (10x15cm)",
-      "Chocolate Bar (1pc)",
-      "Tea Sachet (1pc)",
-      "Sugar Sachet (1pc)",
-      "Design (Stamping on Drawstring)",
-      "Packaging",
-    ],
-    details: [],
-    colours: [],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/choc_tea(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/choc_tea(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/choc_tea(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM2.30", price100: "RM2.40", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Canvas Drawstring (10x15cm)", "Chocolate Bar (1pc)", "Tea Sachet (1pc)", "Sugar Sachet (1pc)", "Design (Stamping on Drawstring)", "Packaging"],
+    note: NOTE_2M,
+    img: "images/choc_tea(1).jpg",
+    gallery: ["images/choc_tea(1).jpg", "images/choc_tea(2).jpg"],
   },
   {
     id: "envelope-tea",
     name: "Envelope Tea",
     tagline: "A Little Tea, A Lot of Love",
-    price500: "RM2.50",
-    price100: "RM2.60",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Boh Tea Gold Blend (2pcs)",
-      "Sugar Sachet (1pc)",
-      "Envelope Box (white)",
-      "Sticker (custom design)",
-      "Packaging",
-    ],
-    details: [],
-    colours: [],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://tarissa.in/cdn/shop/files/51NSICbUCHL.jpg?v=1715850934?w=700&h=520&fit=crop&auto=format",
+    price500: "RM2.50", price100: "RM2.60", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Boh Tea Gold Blend (2pcs)", "Sugar Sachet (1pc)", "Envelope Box (white)", "Sticker (custom design)", "Packaging"],
+    note: NOTE_2M,
+    img: "https://tarissa.in/cdn/shop/files/51NSICbUCHL.jpg?v=1715850934",
   },
   {
     id: "premium-envelope-tea",
     name: "Premium Envelope Tea",
     tagline: "A Little Tea, A Lot of Love",
-    price500: "RM2.80",
-    price100: "RM2.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Premium Boh Tea Songket (1pc)",
-      "Boh Tea Gold Blend (1pc)",
-      "Sugar Sachet (1pc)",
-      "Envelope Box (white)",
-      "Sticker (custom design)",
-      "Packaging",
-    ],
-    details: [],
-    colours: [],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1773507119542-b7d5b3d62105?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/premium_envelope_tea(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/premium_envelope_tea(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM2.80", price100: "RM2.90", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Premium Boh Tea Songket (1pc)", "Boh Tea Gold Blend (1pc)", "Sugar Sachet (1pc)", "Envelope Box (white)", "Sticker (custom design)", "Packaging"],
+    note: NOTE_2M,
+    // Use your own photo as the main image (the old Unsplash photo did not match the product)
+    img: "images/premium_envelope_tea(1).jpg",
+    gallery: ["images/premium_envelope_tea(1).jpg", "images/premium_envelope_tea(2).jpg"],
   },
 ];
- 
+
 const SELF_CARE = [
   {
     id: "nail-clipper",
     name: "Nail Clipper",
     tagline: "A useful gift for all",
-    price500: "RM2.70",
-    price100: "RM2.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Nail Clipper (7.5x2cm)",
-      "Thank You / Wish Card (13x7cm)",
-      "Design (custom on card)",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Rabbit Pink", "Rabbit Beige", "Ear Pink", "Ear Beige", "Candy Pink", "Candy Beige", "Bear Pink", "Bear Beige", "Cherry Pink", "Cherry Beige", "Strawberry Pink", "Strawberry Beige", "Ribbon Pink", "Ribbon Beige"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/nail_clipper(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/nail_clipper(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/nail_clipper(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM2.70", price100: "RM2.90", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Nail Clipper (7.5x2cm)", "Thank You / Wish Card (13x7cm)", "Design (custom on card)", "Packaging"],
+    colours: NAIL_COLOURS,
+    note: NOTE_2M,
+    img: "images/nail_clipper(1).jpg",
+    gallery: ["images/nail_clipper(1).jpg", "images/nail_clipper(2).jpg"],
   },
   {
     id: "nail-clipper-pillow",
     name: "Nail Clipper & Pillow Box",
     tagline: "A perfect gift for all",
-    price500: "RM2.90",
-    price100: "RM3.00",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Nail Clipper (7.5x2cm)",
-      "Thank You / Wish Card (12.3x6.3cm)",
-      "Pillow Box White (12.5x6.5cm)",
-      "Design (custom on card)",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Rabbit Pink", "Rabbit Beige", "Ear Pink", "Ear Beige", "Candy Pink", "Candy Beige", "Bear Pink", "Bear Beige", "Cherry Pink", "Cherry Beige", "Strawberry Pink", "Strawberry Beige", "Ribbon Pink", "Ribbon Beige"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/nail_clipperpillow(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/nail_clipperpillow(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/nail_clipperpillow(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM2.90", price100: "RM3.00", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Nail Clipper (7.5x2cm)", "Thank You / Wish Card (12.3x6.3cm)", "Pillow Box White (12.5x6.5cm)", "Design (custom on card)", "Packaging"],
+    colours: NAIL_COLOURS,
+    note: NOTE_2M,
+    img: "images/nail_clipperpillow(1).jpg",
+    gallery: ["images/nail_clipperpillow(1).jpg", "images/nail_clipperpillow(2).jpg"],
   },
   {
     id: "manicure-satin",
     name: "Manicure Set with Satin Drawstring",
     tagline: "Your Everyday Grooming Essential",
-    price500: "RM3.80",
-    price100: "RM3.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Manicure Set",
-      "Satin Drawstring (10x15cm) — Cream colour only",
-      "Engraving",
-      "DTF / Tag Card",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Blue", "Mint Green", "Peach", "Lilac"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/manicure_set(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/manicure_set(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/manicure_set(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM3.80", price100: "RM3.90", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Manicure Set", "Satin Drawstring (10x15cm) — Cream colour only", "Engraving", "DTF / Tag Card", "Packaging"],
+    colours: MANICURE_COLOURS,
+    note: NOTE_2M,
+    img: "images/manicure_set(1).jpg",
+    gallery: ["images/manicure_set(1).jpg", "images/manicure_set(2).jpg"],
   },
   {
     id: "manicure-set",
     name: "Manicure Set",
     tagline: "Your Everyday Grooming Essential",
-    price500: "RM3.50",
-    price100: "RM3.60",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Manicure Set",
-      "Engraving",
-      "Tag Card (custom design on card)",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Blue", "Mint Green", "Peach", "Lilac"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/manicure_set(3).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/manicure_set(3).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/manicure_set(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM3.50", price100: "RM3.60", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Manicure Set", "Engraving", "Tag Card (custom design on card)", "Packaging"],
+    colours: MANICURE_COLOURS,
+    note: NOTE_2M,
+    img: "images/manicure_set(3).jpg",
+    gallery: ["images/manicure_set(3).jpg", "images/manicure_set(2).jpg"],
   },
   {
     id: "car-perfume",
     name: "Car Perfume",
     tagline: "A little scent, a lasting memory",
-    price500: "RM3.90",
-    price100: "RM4.20",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Car Perfume (10ml)",
-      "White Box With Handle",
-      "Wish Card (9x9cm, custom design)",
-      "Packaging",
-    ],
-    details: [],
-    colours: [],
+    price500: "RM3.90", price100: "RM4.20", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Car Perfume (10ml)", "White Box With Handle", "Wish Card (9x9cm, custom design)", "Packaging"],
     extra: "Available Scents: Raudhah, Flora, Lavender, Bubble Gum, Honey Dew, Downy",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/car_perfume(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/car_perfume(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/car_perfume(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    note: NOTE_2M,
+    img: "images/car_perfume(1).jpg",
+    gallery: ["images/car_perfume(1).jpg", "images/car_perfume(2).jpg"],
   },
   {
     id: "cosmetic-bag",
     name: "Cosmetic Bag",
     tagline: "May This Little Bag Hold Beautiful Memories",
-    price500: "RM4.50",
-    price100: "RM4.60",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Cosmetic Bag / Toiletry Bag (13x21.5x9cm)",
-      "Paper Sleeve",
-      "Laser Engrave",
-      "Design (custom on paper sleeve)",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Sky Blue", "Champaigne", "Beige", "Soft Pink"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/cosmetic_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/cosmetic_bag(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/cosmetic_bag(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM4.50", price100: "RM4.60", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Cosmetic Bag / Toiletry Bag (13x21.5x9cm)", "Paper Sleeve", "Laser Engrave", "Design (custom on paper sleeve)", "Packaging"],
+    colours: BAG_COLOURS,
+    note: NOTE_2M,
+    img: "images/cosmetic_bag(1).jpg",
+    gallery: ["images/cosmetic_bag(1).jpg", "images/cosmetic_bag(2).jpg"],
   },
   {
     id: "cosmetic-bag-satin",
     name: "Cosmetic Bag & Satin Drawstring",
     tagline: "May This Little Bag Hold Beautiful Memories",
-    price500: "RM5.80",
-    price100: "RM5.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Cosmetic Bag / Toiletry Bag (13x21.5x9cm)",
-      "Paper Sleeve",
-      "Satin Drawstring (13x18cm) — Cream colour only",
-      "Laser Engrave",
-      "Design (custom on paper sleeve)",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Sky Blue", "Champaigne", "Beige", "Soft Pink"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/cosmetic_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
+    price500: "RM5.80", price100: "RM5.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Cosmetic Bag / Toiletry Bag (13x21.5x9cm)", "Paper Sleeve", "Satin Drawstring (13x18cm) — Cream colour only", "Laser Engrave", "Design (custom on paper sleeve)", "Packaging"],
+    colours: BAG_COLOURS,
+    note: NOTE_2M,
+    img: "images/cosmetic_bag(1).jpg",
   },
   {
     id: "hand-cream",
     name: "Hand Cream & Pocket Mirror",
     tagline: "Because self care is always a good idea",
-    price500: "RM2.50",
-    price100: "RM2.60",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "100pcs - 499pcs",
-    includes: [
-      "Satin Drawstring (10x15cm)",
-      "Hand Cream 30g (1pc)",
-      "Pocket Mirror (1pc)",
-      "Pocket Tissue (1pc)",
-      "Sticker (custom design)",
-      "Packaging",
-    ],
-    details: [],
-    colours: [],
+    price500: "RM2.50", price100: "RM2.60", priceLabel500: L500, priceLabel100: L100,
+    includes: ["Satin Drawstring (10x15cm)", "Hand Cream 30g (1pc)", "Pocket Mirror (1pc)", "Pocket Tissue (1pc)", "Sticker (custom design)", "Packaging"],
     extra: "Available for pickup / delivery / postage",
-    note: "Customers are advised to place orders at least ONE (1) month prior to the delivery date",
-    img: "handCream(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "handCream(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "handCream(2).png?w=900&h=600&fit=crop&auto=format"
-    ],
+    note: NOTE_1M,
+    img: "images/handCream(1).jpg",
+    gallery: ["images/handCream(1).jpg", "images/handCream(2).png"],
   },
 ];
- 
+
 const LIFESTYLE = [
   {
     id: "card-holder",
     name: "Card Holder",
     tagline: "A gift you'll carry everywhere",
-    price500: "RM3.80",
-    price100: "RM3.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel00: "20pcs - 499pcs",
-    includes: [
-      "Card Holder (10.2x8.2cm)",
-      "Paper Sleeve (custom design on sleeve)",
-      "Engraving / Emboss",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Grey", "Black", "Red", "Dark Blue", "Ice Blue", "Teal", "Tan", "Brown"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    price500: "RM3.80", price100: "RM3.90", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Card Holder (10.2x8.2cm)", "Paper Sleeve (custom design on sleeve)", "Engraving / Emboss", "Packaging"],
+    colours: CARD_COLOURS,
+    note: NOTE_2M,
+    // TODO: replace with your own photo (3 card-holder products currently share one stock image)
     img: "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=700&h=520&fit=crop&auto=format",
   },
   {
     id: "card-holder-sleeve",
     name: "Card Holder with Card Sleeve",
     tagline: "A gift you'll carry everywhere",
-    price500: "RM4.80",
-    price100: "RM4.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Card Holder (10.2x8.2cm)",
-      "Card Sleeve (custom design on card)",
-      "Engraving / Emboss",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Grey", "Black", "Red", "Dark Blue", "Ice Blue", "Teal", "Tan", "Brown"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
+    price500: "RM4.80", price100: "RM4.90", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Card Holder (10.2x8.2cm)", "Card Sleeve (custom design on card)", "Engraving / Emboss", "Packaging"],
+    colours: CARD_COLOURS,
+    note: NOTE_2M,
     img: "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=700&h=520&fit=crop&auto=format",
   },
   {
     id: "card-holder-satin",
     name: "Card Holder with Satin Drawstring",
     tagline: "A gift you'll carry everywhere",
-    price500: "RM4.80",
-    price100: "RM4.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Card Holder (10.2x8.2cm)",
-      "Transparent Box (with ribbon)",
-      "Engraving / Emboss",
-      "Tag Card / DTF Sticker",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Grey", "Black", "Red", "Dark Blue", "Ice Blue", "Teal", "Tan", "Brown"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/card_holder_wallet(1).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM4.80", price100: "RM4.90", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Card Holder (10.2x8.2cm)", "Transparent Box (with ribbon)", "Engraving / Emboss", "Tag Card / DTF Sticker", "Packaging"],
+    colours: CARD_COLOURS,
+    note: NOTE_2M,
+    img: "images/card_holder_wallet(1).jpg",
+    gallery: ["images/card_holder_wallet(1).jpg"],
   },
   {
     id: "matte-pen",
     name: "Matte Pen",
     tagline: "Every great story begins with a single word.",
-    price500: "RM2.80",
-    price100: "RM2.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Ball Pen (1.0mm)",
-      "Leather Pen Strap",
-      "Engraving (on leather strap)",
-      "Packaging",
-    ],
-    details: [],
-    colours: ["Tan", "Beige", "Cream", "Dark Blue", "Dark Brown", "Olive Green"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/matte_pen(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/matte_pen(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM2.80", price100: "RM2.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Ball Pen (1.0mm)", "Leather Pen Strap", "Engraving (on leather strap)", "Packaging"],
+    colours: EARTH_COLOURS,
+    note: NOTE_2M,
+    img: "images/matte_pen(1).jpg",
+    gallery: ["images/matte_pen(1).jpg", "images/matte_pen(2).jpg"],
   },
   {
     id: "shopping-bag",
     name: "Shopping Bag",
     tagline: "Take home a memory, wrapped with love",
-    price500: "RM3.70",
-    price100: "RM3.80",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Shopping Bag",
-      "DTF Sticker",
-      "Packaging"
-    ],
-    details: [],
-    colours: ["Pink", "Dark Blue", "Black", "Gray", "Red", "Light Terquoise"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/shopping_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/shopping_bag(1).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM3.70", price100: "RM3.80", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Shopping Bag", "DTF Sticker", "Packaging"],
+    colours: SHOP_COLOURS,
+    note: NOTE_2M,
+    img: "images/shopping_bag(1).jpg",
   },
   {
     id: "shopping-bag-with-satin-drawstring",
     name: "Shopping Bag with Satin Drawstring",
     tagline: "Take home a memory, wrapped with love.",
-    price500: "RM4.70",
-    price100: "RM4.80",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Shopping Bag",
-      "DTF Sticker (custom design)",
-      "Satin Drawstring (10x15cm)",
-      "Tag Card/DTF Sticker",
-      "Packaging"
-    ],
-    details: [],
-    colours: ["Pink", "Dark Blue", "Black", "Gray", "Red", "Light Terquoise"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/shopping_bag(3).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/shopping_bag(3).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM4.70", price100: "RM4.80", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Shopping Bag", "DTF Sticker (custom design)", "Satin Drawstring (10x15cm)", "Tag Card/DTF Sticker", "Packaging"],
+    colours: SHOP_COLOURS,
+    note: NOTE_2M,
+    img: "images/shopping_bag(3).jpg",
   },
   {
     id: "coffee-cup",
     name: "Coffee Cup",
     tagline: "A Practical Gift for a coffee lover",
-    price500: "RM10.90",
-    price100: "RM11.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Stainless Steel Coffee Cup (350ml)", 
-      "Engraving/UV Print (on cup)", 
-      "Box (white)", 
-      "Packaging"
-    ],
-    details: [],
+    price500: "RM10.90", price100: "RM11.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Stainless Steel Coffee Cup (350ml)", "Engraving/UV Print (on cup)", "Box (white)", "Packaging"],
     colours: ["Tan", "Blue", "Black"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/coffee_cup(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/coffee_cup(1).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    note: NOTE_2M,
+    img: "images/coffee_cup(1).jpg",
   },
   {
     id: "canvas-zipper-bag",
     name: "Canvas Zipper Bag",
     tagline: "Take home a memory, wrapped with love",
-    price500: "RM4.20",
-    price100: "RM4.30",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Canvas Pouch Zipper Bag", 
-      "Paper Sleeve", 
-      "DTF Sticker (custom design)", 
-      "Packaging"
-    ],
-    details: [],
-    colours: ["Tan", "Beige", "Cream", "Dark Blue", "Dark Brown", "Olive Green"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "canvas_bag(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/canvas_bag(1).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM4.20", price100: "RM4.30", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Canvas Pouch Zipper Bag", "Paper Sleeve", "DTF Sticker (custom design)", "Packaging"],
+    colours: EARTH_COLOURS,
+    note: NOTE_2M,
+    img: "images/canvas_bag(1).jpg",
   },
 ];
+
 const PERSONALISED = [
   {
     id: "bamboo-luxe-pen",
     name: "Bamboo Luxe Pen",
     tagline: "Crafted with love, gifted with gratitude",
-    price500: "RM6.80",
-    price100: "RM6.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Bamboo Ball Pen (0.5mm)", 
-      "Pen Box", 
-      "Engraving (on Pen)", 
-      "Packaging"
-    ],
-    details: [],
-    colours: [""],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/Bamboo_Luxe_Pen(1).jpg?w=700&h=520&fit=crop&auto=format",
+    price500: "RM6.80", price100: "RM6.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Bamboo Ball Pen (0.5mm)", "Pen Box", "Engraving (on Pen)", "Packaging"],
+    note: NOTE_2M,
+    img: "images/Bamboo_Luxe_Pen(1).jpg",
   },
   {
     id: "bamboo-luxe-pen-case",
     name: "Bamboo Luxe Pen with Case",
     tagline: "Crafted with love, gifted with gratitude",
-    price500: "RM14.80",
-    price100: "RM15.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Bamboo Ball Pen", 
-      "Bamboo Pen Case", 
-      "Engraving (on pen&case)", 
-      "Packaging"
-    ],
-    details: [],
-    colours: [""],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/Bamboo_Luxe_Pen(1).jpg?w=700&h=520&fit=crop&auto=format",
+    price500: "RM14.80", price100: "RM15.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Bamboo Ball Pen", "Bamboo Pen Case", "Engraving (on pen & case)", "Packaging"],
+    note: NOTE_2M,
+    img: "images/Bamboo_Luxe_Pen(1).jpg",
   },
-];  
+];
+
 const VIP = [
   {
     id: "cutlery-set-exclusive",
     name: "Cutlery Set Exclusive",
     tagline: "Crafted with love, gifted with gratitude",
-    price500: "RM8.80",
-    price100: "RM8.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Cutlery (spoon, fork, chopstick)", 
-      "Cutlery Case", 
-      "Box", 
-      "Packaging"
-    ],
-    details: [],
-    colours: [""],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/cutlery(1).jpg?w=700&h=520&fit=crop&auto=format",
+    price500: "RM8.80", price100: "RM8.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Cutlery (spoon, fork, chopstick)", "Cutlery Case", "Box", "Packaging"],
+    note: NOTE_2M,
+    img: "images/cutlery(1).jpg",
   },
   {
     id: "mini-thermos",
     name: "Mini Thermos",
     tagline: "A Practical Gift with a Touch of Luxury",
-    price500: "RM12.90",
-    price100: "RM13.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Mini Thermos (350ml)", 
-      "Engraving (on thermos)", 
-      "Box", 
-      "Packaging"
-    ],
-    details: [""],
+    price500: "RM12.90", price100: "RM13.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Mini Thermos (350ml)", "Engraving (on thermos)", "Box", "Packaging"],
     colours: ["Black", "Cream", "Green", "Rosegold"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/mini_thermos(1).jpg?w=700&h=520&fit=crop&auto=format",
+    note: NOTE_2M,
+    img: "images/mini_thermos(1).jpg",
   },
   {
     id: "portable-handheld-fan",
     name: "Portable Handheld Fan",
     tagline: "Your Perfect Companion for Every Moment.",
-    price500: "RM13.90",
-    price100: "RM14.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Portable Handheld Fan (high speed, 5000mah)", 
-      "UV Dtf Sticker (on fan)", 
-      "Box", 
-      "Packaging"
-    ],
-    details: [""],
+    price500: "RM13.90", price100: "RM14.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Portable Handheld Fan (high speed, 5000mah)", "UV Dtf Sticker (on fan)", "Box", "Packaging"],
     colours: ["Black", "White", "Dark Blue", "Pink"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "mini_fan(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/mini_fan(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/mini_fan(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    note: NOTE_2M,
+    img: "images/mini_fan(1).jpg",
+    gallery: ["images/mini_fan(1).jpg", "images/mini_fan(2).jpg"],
   },
   {
     id: "mini-portable-umbrella",
     name: "Mini Portable Umbrella",
     tagline: "Carry Confidence, Whatever the Weather.",
-    price500: "RM17.90",
-    price100: "RM18.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Portable Umbrella with Case", 
-      "UV Dtf Sticker (on Casing)", 
-      "Box", 
-      "Packaging"
-    ],
-    details: [""],
-    colours: ["Pink", "Purple","White", "Red",  "Gray", "Light Blue", "Green", "Dark Blue"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "mini_umbrella(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/mini_umbrella(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/mini_umbrella(2).jpg?w=900&h=600&fit=crop&auto=format&object-fit:scale-down",
-    ],
+    price500: "RM17.90", price100: "RM18.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Portable Umbrella with Case", "UV Dtf Sticker (on Casing)", "Box", "Packaging"],
+    colours: UMBRELLA_COLOURS,
+    note: NOTE_2M,
+    img: "images/mini_umbrella(1).jpg",
+    gallery: ["images/mini_umbrella(1).jpg", "images/mini_umbrella(2).jpg"],
   },
   {
     id: "mini-tumbler",
     name: "Mini Tumbler",
     tagline: "A Practical Gift with a Touch of Luxury",
-    price500: "RM17.90",
-    price100: "RM18.90",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "10pcs - 499pcs",
-    includes: [
-      "Mini Tumbler (200ml)", 
-      "Engraving (on tumbler)", 
-      "Box (white)", 
-      "Engrave / UV Dtf",
-      "Packaging"
-    ],
-    details: [""],
-    colours: ["Pink", "Purple","White", "Red",  "Gray", "Light Blue", "Green", "Dark Blue"],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "mini_tumbler(1).jpg?w=700&h=520&fit=crop&auto=format",
-    gallery: [
-      "images/mini_tumbler(1).jpg?w=900&h=600&fit=crop&auto=format",
-      "images/mini_tumbler(2).jpg?w=900&h=600&fit=crop&auto=format",
-    ],
+    price500: "RM17.90", price100: "RM18.90", priceLabel500: L500, priceLabel100: L10,
+    includes: ["Mini Tumbler (200ml)", "Engraving (on tumbler)", "Box (white)", "Engrave / UV Dtf", "Packaging"],
+    colours: UMBRELLA_COLOURS,
+    note: NOTE_2M,
+    img: "images/mini_tumbler(1).jpg",
+    gallery: ["images/mini_tumbler(1).jpg", "images/mini_tumbler(2).jpg"],
   },
-]  
+];
+
 const KIDS = [
   {
     id: "plushie",
     name: "Plushie",
     tagline: "Designed to bring warmth, comfort and a touch of joy",
-    price500: "RM2.90",
-    price100: "RM3.00",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Plushie (Blind pack)",
-      "Seal Pack(Packaging)"
-    ],
+    price500: "RM2.90", price100: "RM3.00", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Plushie (Blind pack)", "Seal Pack (Packaging)"],
     details: ["Lotso", "Croissant", "Duck", "Lemon", "Fries", "Star", "Bread", "Garfield"],
-    colours: [""],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/plushie(1).jpg?w=700&h=520&fit=crop&auto=format",
+    note: NOTE_2M,
+    img: "images/plushie(1).jpg",
   },
   {
     id: "squishy",
     name: "Squishy",
     tagline: "A fun little squeeze for everyone!",
-    price500: "RM2.90",
-    price100: "RM3.00",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Squishy (random)",
-      "Blind Pack",
-      "Packaging"
-    ],
+    price500: "RM2.90", price100: "RM3.00", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Squishy (random)", "Blind Pack", "Packaging"],
     details: ["Strawberry", "Banana", "Oreo", "Cheese Cat"],
-    colours: [""],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/squishy(1).jpg?w=700&h=520&fit=crop&auto=format",
+    note: NOTE_2M,
+    img: "images/squishy(1).jpg",
   },
   {
     id: "keychain-magnetic-ball",
     name: "Keychain Magnetic Ball",
     tagline: "Fun, colourful & interactive toys for endless playtime!",
-    price500: "RM2.90",
-    price100: "RM3.00",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Magnetic Ball Board (random)",
-      "Blind Pack",
-      "Packaging"
-    ],
-    details: ["Cinnamoroll", "Mymelody", "Kuromi", "Capyabara"],
-    colours: [""],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/keychain_magnetic_ball(1).jpg?w=700&h=520&fit=crop&auto=format",
+    price500: "RM2.90", price100: "RM3.00", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Magnetic Ball Board (random)", "Blind Pack", "Packaging"],
+    details: ["Cinnamoroll", "My Melody", "Kuromi", "Capybara"],
+    note: NOTE_2M,
+    img: "images/keychain_magnetic_ball(1).jpg",
   },
   {
     id: "mini-hand-biting-croc",
     name: "Mini Hand Biting Croc",
     tagline: "Fun, colourful & interactive toys for endless playtime!",
-    price500: "RM2.90",
-    price100: "RM3.00",
-    priceLabel500: "Above 500pcs",
-    priceLabel100: "20pcs - 499pcs",
-    includes: [
-      "Croco toy(random)",
-      "Blind Pack",
-      "Packaging"
-    ],
+    price500: "RM2.90", price100: "RM3.00", priceLabel500: L500, priceLabel100: L20,
+    includes: ["Croco toy (random)", "Blind Pack", "Packaging"],
     details: ["Green", "Blue", "Light Green"],
-    colours: [""],
-    extra: "",
-    note: "For order above 500pcs, customers are advised to place orders at least TWO (2) months prior to the delivery date",
-    img: "images/croco_toy(1).jpg?w=700&h=520&fit=crop&auto=format",
+    note: NOTE_2M,
+    img: "images/croco_toy(1).jpg",
   },
-]
- 
-// ---- Components ---------------------------------------------------------------
+];
+
+// ---- Helpers ----
+const hasItems = (arr) => Array.isArray(arr) && arr.filter(Boolean).length > 0;
+const useFallbackImg = (e) => {
+  if (!e.target.dataset.failed) {
+    e.target.dataset.failed = "1";
+    e.target.src = PLACEHOLDER;
+  }
+};
+
+// ---- Components ----
 function BowIcon({ size = 32 }) {
   return (
-    <svg width="90" height="70" viewBox="0 0 120 72" fill="none">
-    <line x1="-20" y1="36" x2="25" y2="36" stroke="#B8935A" stroke-width="2" />
-    <line x1="95" y1="36" x2="150" y2="36" stroke="#B8935A" stroke-width="2" />
-    <path d="M60 36 L14 4" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M60 36 L106 4" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M60 36 C48 24 30 22 24 30 C18 38 34 42 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M60 36 C72 24 90 22 96 30 C102 38 86 42 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M60 36 C48 48 32 60 26 54 C20 48 34 40 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
-    <path d="M60 36 C72 48 88 60 94 54 C100 48 86 40 60 36" stroke="#B8935A" stroke-width="2.5" stroke-linecap="round" />
-  </svg>
-  );
-}
- 
-function ProductModal({ p, onClose }) {
-  const [slide, setSlide] = useState(0);
-  const gallery = p.gallery && p.gallery.length ? p.gallery : [p.img];
-  const next = () => setSlide((s) => (s + 1) % gallery.length);
-  const prev = () => setSlide((s) => (s - 1 + gallery.length) % gallery.length);
-
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-[70] flex items-center justify-center p-4"
-      style={{ background: "rgba(59,31,15,0.75)", backdropFilter: "blur(4px)" }}
-      onClick={onClose}
-    >
-        <div
-        className="relative w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden mx-2 sm:mx-0"
-        style={{ background: C.creamLight, border: `1px solid ${C.border}` }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center text-lg font-bold shadow"
-          style={{ background: C.maroon, color: C.creamLight }}
-          aria-label="Close"
-        >✕</button>
-
-        <div className="max-h-[90vh] overflow-y-auto rounded-3xl">
-
-        <div className="relative" style={{ background: C.creamMid }}>
-          <div className="overflow-hidden" style={{ inlineSize: "100%", blockSize: "400px" }}>
-            <img
-              src={gallery[slide]}
-              alt={`${p.name} view ${slide + 1}`}
-              className="w-full h-full object-cover transition-opacity duration-300"
-            />
-          </div>
-          {gallery.length > 1 && (
-            <>
-              <button
-                onClick={prev}
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shadow"
-                style={{ background: "rgba(251,245,236,0.9)", color: C.brownDark }}
-                aria-label="Previous"
-              >‹</button>
-              <button
-                onClick={next}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shadow"
-                style={{ background: "rgba(251,245,236,0.9)", color: C.brownDark }}
-                aria-label="Next"
-              >›</button>
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
-                {gallery.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setSlide(i)}
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ background: i === slide ? C.maroon : "rgba(255,255,255,0.7)" }}
-                    aria-label={`Go to slide ${i + 1}`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className="p-6 md:p-8">
-          <p className="font-script italic text-base mb-1" style={{ color: C.gold }}>{p.tagline}</p>
-          <h3 className="font-display font-bold text-2xl md:text-3xl mb-4" style={{ color: C.brownDark }}>{p.name}</h3>
-
-          <div className="flex flex-wrap gap-4 sm:gap-6 justify-around mb-6 p-3 sm:p-4 rounded-2xl" style={{ background: C.creamMid }}>
-            <div className="text-center">
-              <p className="text-xs tracking-wide mb-1 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel500}</p>
-              <p className="font-display text-xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price500}<span className="text-base font-bold">/pc</span></p>
-            </div>
-            <div className="w-px" style={{ background: C.border }} />
-            <div className="text-center">
-              <p className="text-xs tracking-wide mb-1 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel100}</p>
-              <p className="font-display text-xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price100}<span className="text-base font-bold">/pc</span></p>
-            </div>
-          </div>
-
-          <Divider />
-
-          <div className="mt-4">
-            <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: C.brownMid }}>Package Includes</p>
-            <ul className="space-y-1">
-              {p.includes.map((item) => (
-                <li key={item} className="flex items-start gap-2 text-sm" style={{ color: C.brownDark }}>
-                  <span style={{ color: C.gold, marginTop: 3 }}>✦</span>{item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {p.details.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {p.details.map((d) => (
-                <span key={d} className="text-xs px-2 py-1 rounded-full" style={{ background: C.creamMid, color: C.brownMid }}>{d}</span>
-              ))}
-            </div>
-          )}
-
-          {p.colours.length > 0 && (
-            <div className="mt-4">
-              <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: C.brownMid }}>Colours Available</p>
-              <div className="flex flex-wrap gap-1">
-                {p.colours.map((c) => (
-                  <span key={c} className="text-xs px-2 py-0.5 rounded-full border" style={{ borderColor: C.border, color: C.brownDark }}>{c}</span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {p.extra && (
-            <p className="mt-4 text-sm leading-relaxed italic" style={{ color: C.brownMid }}>{p.extra}</p>
-          )}
-
-          <p className="mt-6 pt-4 text-xs italic text-center" style={{ borderTop: `1px solid ${C.border}`, color: C.brownMid }}>{p.note}</p>
-
-          <a
-            href="https://wa.me/601119188492"
-            className="mt-4 block w-full text-center py-3 rounded-full text-sm font-bold tracking-widest uppercase transition-all hover:opacity-90 active:scale-95"
-            style={{ background: C.maroon, color: C.creamLight }}
-          >
-            Enquire Now
-          </a>
-        </div>
-        </div>
-      </div>
-    </div>
+    <svg width={size * 2} height={size * 1.2} viewBox="0 0 120 72" fill="none" style={{ overflow: "visible" }}>
+      <line x1="-20" y1="36" x2="25" y2="36" stroke="#B8935A" strokeWidth="2" />
+      <line x1="95" y1="36" x2="150" y2="36" stroke="#B8935A" strokeWidth="2" />
+      <path d="M60 36 L14 4" stroke="#B8935A" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M60 36 L106 4" stroke="#B8935A" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M60 36 C48 24 30 22 24 30 C18 38 34 42 60 36" stroke="#B8935A" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M60 36 C72 24 90 22 96 30 C102 38 86 42 60 36" stroke="#B8935A" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M60 36 C48 48 32 60 26 54 C20 48 34 40 60 36" stroke="#B8935A" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M60 36 C72 48 88 60 94 54 C100 48 86 40 60 36" stroke="#B8935A" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
   );
 }
 
-function SectionHeader({ tag, title, sub }) {
-  return (
-    <div className="text-center mb-12">
-      <div className="flex items-center justify-center mb-3">
-        <BowIcon size={36} />
-      </div>
-      <p className="text-xs tracking-[0.35em] uppercase mb-2" style={{ color: C.gold, fontFamily: "'Lato', sans-serif" }}>{tag}</p>
-      <h2 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold mb-3" style={{ color: C.brownDark }}>{title}</h2>
-      {sub && <p className="text-sm md:text-base max-w-xl mx-auto leading-relaxed" style={{ color: C.brownMid }}>{sub}</p>}
-    </div>
-  );
-}
-
-function PriceTag({ label, price }) {
-  return (
-    <div className="text-center">
-      <p className="text-xs tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label}</p>
-      <p className="font-display text-3xl md:text-4xl font-bold" style={{ color: C.maroon }}>{price}<span className="text-base font-normal">/pc</span></p>
-    </div>
-  );
-}
- 
 function Divider() {
   return (
     <div className="flex items-center gap-3 my-3">
@@ -1085,14 +515,178 @@ function Divider() {
     </div>
   );
 }
- 
+
+function SectionHeader({ tag, title, sub }) {
+  return (
+    <div className="text-center mb-12">
+      <div className="flex items-center justify-center mb-3">
+        <BowIcon size={30} />
+      </div>
+      <p className="text-xs tracking-[0.35em] uppercase mb-2" style={{ color: C.gold, fontFamily: "'Lato', sans-serif" }}>{tag}</p>
+      <h2 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold mb-3" style={{ color: C.brownDark }}>{title}</h2>
+      {sub && <p className="text-sm md:text-base max-w-xl mx-auto leading-relaxed" style={{ color: C.brownMid }}>{sub}</p>}
+    </div>
+  );
+}
+
+function ProductModal({ p, onClose }) {
+  const [slide, setSlide] = useState(0);
+  const gallery = hasItems(p.gallery) ? p.gallery : [p.img || PLACEHOLDER];
+  const next = () => setSlide((s) => (s + 1) % gallery.length);
+  const prev = () => setSlide((s) => (s - 1 + gallery.length) % gallery.length);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4"
+      style={{ background: "rgba(59,31,15,0.75)", backdropFilter: "blur(4px)" }}
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden mx-2 sm:mx-0"
+        style={{ background: C.creamLight, border: `1px solid ${C.border}` }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center text-lg font-bold shadow"
+          style={{ background: C.maroon, color: C.creamLight }}
+          aria-label="Close"
+        >✕</button>
+
+        <div className="max-h-[90vh] overflow-y-auto rounded-3xl">
+          {/* Image / Carousel */}
+          <div className="relative" style={{ background: C.creamMid }}>
+            <div className="overflow-hidden" style={{ width: "100%", height: "400px" }}>
+              <img
+                src={gallery[slide]}
+                alt={`${p.name} view ${slide + 1}`}
+                className="w-full h-full object-cover transition-opacity duration-300"
+                onError={useFallbackImg}
+              />
+            </div>
+            {gallery.length > 1 && (
+              <>
+                <button
+                  onClick={prev}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shadow"
+                  style={{ background: "rgba(251,245,236,0.9)", color: C.brownDark }}
+                  aria-label="Previous"
+                >‹</button>
+                <button
+                  onClick={next}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold shadow"
+                  style={{ background: "rgba(251,245,236,0.9)", color: C.brownDark }}
+                  aria-label="Next"
+                >›</button>
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                  {gallery.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setSlide(i)}
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ background: i === slide ? C.maroon : "rgba(255,255,255,0.7)" }}
+                      aria-label={`Go to slide ${i + 1}`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="p-6 md:p-8">
+            <p className="font-script italic text-base mb-1" style={{ color: C.gold }}>{p.tagline}</p>
+            <h3 className="font-display font-bold text-2xl md:text-3xl mb-4" style={{ color: C.brownDark }}>{p.name}</h3>
+
+            <div className="flex flex-wrap gap-4 sm:gap-6 justify-around mb-6 p-3 sm:p-4 rounded-2xl" style={{ background: C.creamMid }}>
+              <div className="text-center">
+                <p className="text-xs tracking-wide mb-1 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel500}</p>
+                <p className="font-display text-2xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price500}<span className="text-base font-bold">/pc</span></p>
+              </div>
+              <div className="w-px" style={{ background: C.border }} />
+              <div className="text-center">
+                <p className="text-xs tracking-wide mb-1 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel100}</p>
+                <p className="font-display text-2xl md:text-4xl font-extrabold" style={{ color: C.maroon }}>{p.price100}<span className="text-base font-bold">/pc</span></p>
+              </div>
+            </div>
+
+            <Divider />
+
+            {hasItems(p.includes) && (
+              <div className="mt-4">
+                <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: C.brownMid }}>Package Includes</p>
+                <ul className="space-y-1">
+                  {p.includes.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm" style={{ color: C.brownDark }}>
+                      <span style={{ color: C.gold, marginTop: 3 }}>✦</span>{item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {hasItems(p.details) && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {p.details.filter(Boolean).map((d) => (
+                  <span key={d} className="text-xs px-2 py-1 rounded-full" style={{ background: C.creamMid, color: C.brownMid }}>{d}</span>
+                ))}
+              </div>
+            )}
+
+            {hasItems(p.colours) && (
+              <div className="mt-4">
+                <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: C.brownMid }}>Colours Available</p>
+                <div className="flex flex-wrap gap-1">
+                  {p.colours.filter(Boolean).map((c) => (
+                    <span key={c} className="text-xs px-2 py-0.5 rounded-full border" style={{ borderColor: C.border, color: C.brownDark }}>{c}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {p.extra && (
+              <p className="mt-4 text-sm leading-relaxed italic" style={{ color: C.brownMid }}>{p.extra}</p>
+            )}
+
+            {p.note && (
+              <p className="mt-6 pt-4 text-xs italic text-center" style={{ borderTop: `1px solid ${C.border}`, color: C.brownMid }}>{p.note}</p>
+            )}
+
+            <a
+              href={WHATSAPP}
+              className="mt-4 block w-full text-center py-3 rounded-full text-sm font-bold tracking-widest uppercase transition-all hover:opacity-90 active:scale-95"
+              style={{ background: C.maroon, color: C.creamLight }}
+            >
+              Enquire Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProductCard({ p, onOpen }) {
+  const img = p.img || PLACEHOLDER;
+  const label500 = p.priceLabel500 || L500;
+  const label100 = p.priceLabel100 || L100;
+  const price500 = p.price500 || "—";
+  const price100 = p.price100 || "—";
   return (
     <div
       className="rounded-2xl overflow-hidden shadow-sm flex flex-col transition-transform hover:-translate-y-1"
       style={{ background: C.creamLight, border: `1px solid ${C.border}` }}
     >
-      {/* Clickable Image */}
       <button
         onClick={() => onOpen(p)}
         className="relative overflow-hidden group"
@@ -1100,74 +694,80 @@ function ProductCard({ p, onOpen }) {
         aria-label={`View details for ${p.name}`}
       >
         <img
-          src={p.img}
+          src={img}
           alt={p.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          onError={useFallbackImg}
         />
         <div
           className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
           style={{ background: "rgba(59,31,15,0.35)" }}
         >
-          <span
-            className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest"
-            style={{ background: C.creamLight, color: C.maroon }}
-          >
+          <span className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest" style={{ background: C.creamLight, color: C.maroon }}>
             View Details
           </span>
         </div>
       </button>
- 
-      {/* Minimal body — name + BOLD prices only */}
+
       <div className="p-5 flex flex-col flex-1 items-center text-center">
         <p className="font-script italic text-sm mb-1" style={{ color: C.gold }}>{p.tagline}</p>
         <h3 className="font-display font-bold text-lg leading-tight mb-4" style={{ color: C.brownDark }}>{p.name}</h3>
- 
-        {/* BOLD prices */}
-        <div className="flex gap-4 justify-center items-center w-full">
+
+        <div className="flex gap-4 justify-center items-center w-full mt-auto">
           <div className="text-center">
-            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel500}</p>
-            <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{p.price500}<span className="text-xs font-bold">/pc</span></p>
+            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label500}</p>
+            <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{price500}<span className="text-xs font-bold">/pc</span></p>
           </div>
-          <div className="hidden sm:block w-px" style={{ background: C.border }} />
+          <div className="hidden sm:block w-px self-stretch" style={{ background: C.border }} />
           <div className="text-center">
-            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{p.priceLabel100}</p>
-            <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{p.price100}<span className="text-xs font-bold">/pc</span></p>
+            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label100}</p>
+            <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{price100}<span className="text-xs font-bold">/pc</span></p>
           </div>
         </div>
       </div>
     </div>
   );
 }
- 
-// ----Main App -----------------------------------------------------------------
+
+function ProductGrid({ items, onOpen, className = "" }) {
+  return (
+    <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 ${className}`}>
+      {items.map((p) => <ProductCard key={p.id} p={p} onOpen={onOpen} />)}
+    </div>
+  );
+}
+
+// ---- Main App ----
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState("wedding");
   const [modalProduct, setModalProduct] = useState(null);
- 
+
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
- 
+
   const scrollTo = (href) => {
     setMobileOpen(false);
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
- 
+
+  const closeModal = () => setModalProduct(null);
+
   return (
     <div style={{ background: C.cream, color: C.brownDark, fontFamily: "'Lato', sans-serif" }}>
- 
-      {/* -- Promo Bar -- */}
-      <div className="text-center py-2 text-xs tracking-widest" style={{ background: C.maroon, color: C.goldLight }}>
+
+      {/* Promo Bar */}
+      <div className="text-center py-2 px-2 text-xs tracking-widest" style={{ background: C.maroon, color: C.goldLight }}>
         ✦ Self Pickup available at USJ 1, Subang Jaya · Prior arrangement required · No walk-in service ✦
       </div>
- 
-      {/* -- Navigation -- */}
+
+      {/* Navigation */}
       <header
         className="sticky top-0 z-50 transition-all duration-300"
         style={{
@@ -1178,30 +778,27 @@ function App() {
         }}
       >
         <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
-          {/* Logo */}
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex flex-col items-start">
-            <span className="font-serif font-bold text-2xl leading-none" style={{ color: C.brownDark }}>VELVET GIFT</span>
+            <span className="font-display font-bold text-2xl leading-none" style={{ color: C.brownDark }}>VELVET GIFT</span>
             <span className="text-xs tracking-[0.2em] leading-none mt-0.5" style={{ color: C.gold }}>EXCLUSIVE WEDDING GIFT</span>
           </button>
- 
-          {/* Desktop nav */}
+
           <nav className="hidden lg:flex items-center gap-1">
             {NAV.map((link) => (
               <button
                 key={link.label}
                 onClick={() => scrollTo(link.href)}
-                className="px-4 py-2 text-sm rounded-full transition-all hover:opacity-8"
+                className="px-4 py-2 text-sm rounded-full transition-all hover:opacity-80"
                 style={{ color: C.brownDark }}
               >
                 {link.label}
               </button>
             ))}
           </nav>
- 
-          {/* Enquire + burger */}
+
           <div className="flex items-center gap-3">
             <a
-              href="https://wa.me/601119188492"
+              href={WHATSAPP}
               className="hidden sm:flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold transition-all hover:opacity-90"
               style={{ background: C.maroon, color: C.creamLight }}
             >
@@ -1221,8 +818,7 @@ function App() {
             </button>
           </div>
         </div>
- 
-        {/* Mobile nav */}
+
         {mobileOpen && (
           <div className="lg:hidden px-4 pb-4 space-y-1" style={{ borderTop: `1px solid ${C.border}` }}>
             {NAV.map((link) => (
@@ -1236,7 +832,7 @@ function App() {
               </button>
             ))}
             <a
-              href="https://wa.me/601119188492"
+              href={WHATSAPP}
               className="flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold mt-2"
               style={{ background: C.maroon, color: C.creamLight }}
             >
@@ -1245,23 +841,19 @@ function App() {
           </div>
         )}
       </header>
- 
-      {/* -- Hero -- */}
-      <section
-        className="relative overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${C.creamLight} 0%, ${C.creamMid} 100%)` }}
-      >
-        {/* Decorative geometric pattern overlay */}
+
+      {/* Hero */}
+      <section className="relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${C.creamLight} 0%, ${C.creamMid} 100%)` }}>
         <div className="absolute inset-0 opacity-10" style={{
           backgroundImage: `repeating-linear-gradient(180deg, ${C.gold} 0, ${C.gold} 1px, transparent 0, transparent 50%)`,
-          backgroundSize: "20px 20px"
+          backgroundSize: "20px 20px",
         }} />
- 
+
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 relative">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <BowIcon size={60} />
+                <BowIcon size={40} />
               </div>
               <p className="text-xs tracking-[0.4em] uppercase mb-3 font-semibold" style={{ color: C.gold }}>Exclusive Wedding Favours</p>
               <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-4" style={{ color: C.brownDark }}>
@@ -1269,8 +861,7 @@ function App() {
                 <span className="font-script italic font-bold" style={{ color: C.maroon, fontSize: "1.15em" }}>Your Love Story</span>
               </h1>
               <p className="text-base md:text-lg leading-relaxed mb-8 max-w-md" style={{ color: C.brownMid }}>
-                Beautifully curated wedding favours and gifts — 
-                personalised, packed with love, and delivered to your guests. From RM2.30/pc with full custom design.
+                Beautifully curated wedding favours and gifts — personalised, packed with love, and delivered to your guests. From RM2.30/pc with full custom design.
               </p>
               <div className="flex flex-wrap gap-3">
                 <button
@@ -1281,7 +872,7 @@ function App() {
                   View Catalogue
                 </button>
                 <a
-                  href="https://wa.me/601119188492"
+                  href={WHATSAPP}
                   className="px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest transition-all hover:opacity-90 border-2"
                   style={{ borderColor: C.maroon, color: C.maroon, background: "transparent" }}
                 >
@@ -1289,70 +880,46 @@ function App() {
                 </a>
               </div>
             </div>
- 
-            {/* Hero image grid */}
+
             <div className="grid grid-cols-2 gap-3">
               {[
-                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgzC8T4ZJU05zt4XQsHZiMEoP1NeMPclIv9aosErNCVuToRape0CgM_Igy&s=10&fit=crop&auto=format",
-                "https://bohtea.com/wp-content/uploads/2017/10/ss-gift-set-items.jpg?w=400&h=280&fit=crop&auto=format",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgzC8T4ZJU05zt4XQsHZiMEoP1NeMPclIv9aosErNCVuToRape0CgM_Igy&s=10",
+                "https://bohtea.com/wp-content/uploads/2017/10/ss-gift-set-items.jpg",
                 "https://images.unsplash.com/photo-1601592996763-f05c9c80a7f1?w=400&h=280&fit=crop&auto=format",
-                "images/Bamboo_Luxe_Pen(1).jpg?w=400&h=480&fit=crop&auto=format",
+                "images/Bamboo_Luxe_Pen(1).jpg",
               ].map((src, i) => (
-                <div
-                  key={i}
-                  className={"overflow-hidden rounded-2xl shadow-md h-[140px] sm:h-[180px] md:h-[220px]"}
-                  style={{ background: C.creamMid }}
-                >
-                  <img src={src} alt="Wedding favour" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div key={i} className="overflow-hidden rounded-2xl shadow-md h-[140px] sm:h-[180px] md:h-[220px]" style={{ background: C.creamMid }}>
+                  <img src={src} alt="Wedding favour" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" onError={useFallbackImg} />
                 </div>
               ))}
             </div>
           </div>
- 
-          {/* Stats strip */}
+
           <div
-  className="grid grid-cols-2 gap-4 sm:gap-6 mt-10 sm:mt-12 rounded-2xl p-4 sm:p-6"
-  style={{ background: "rgba(238, 219, 192, 1)", border: `0px solid ${C.border}`, boxShadow: "0px 6px 12px rgba(59, 31, 15, 0.08)" }}
->
-  {[
-    { val: "RM2.30", label: "Starting price per piece" },
-    { val: "USJ 1", label: "Self pickup, Subang Jaya" },
-  ].map((s) => (
-    <div key={s.label} className="text-center">
-      <p
-        className="font-display font-bold text-lg sm:text-xl md:text-2xl"
-        style={{ color: C.maroon }}
-      >
-        {s.val}
-      </p>
-      <p
-        className="text-xs mt-1 leading-snug"
-        style={{ color: C.brownMid }}
-      >
-        {s.label}
-      </p>
-    </div>
-  ))}
-</div>
+            className="grid grid-cols-2 gap-4 sm:gap-6 mt-10 sm:mt-12 rounded-2xl p-4 sm:p-6"
+            style={{ background: "rgba(238, 219, 192, 1)", boxShadow: "0px 6px 12px rgba(59, 31, 15, 0.08)" }}
+          >
+            {[
+              { val: "RM2.30", label: "Starting price per piece" },
+              { val: "USJ 1", label: "Self pickup, Subang Jaya" },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <p className="font-display font-bold text-lg sm:text-xl md:text-2xl" style={{ color: C.maroon }}>{s.val}</p>
+                <p className="text-xs mt-1 leading-snug" style={{ color: C.brownMid }}>{s.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
- 
-      {/* -- Category Tabs -- */}
-      
+
+      {/* Category Tabs */}
       <div className="sticky z-40" style={{ top: 64, background: C.cream, borderBottom: `1px solid ${C.border}` }}>
         <div className="max-w-6xl mx-auto px-4 flex overflow-x-auto" style={{ scrollbarWidth: "none" }}>
-          {[
-            { key: "wedding", label: "Wedding Favours", href: "#wedding-favours" },
-            { key: "selfcare", label: "Self Care & Essentials", href: "#self-care" },
-            { key: "lifestyle", label: "Lifestyle Essentials", href: "#lifestyle" },
-            { key: "personalised", label: "Personalised Keepsakes", href: "#personalised" },
-            { key: "vip", label: "VIP Collection", href: "#vip" },
-            { key: "kids", label: "Kids Collection", href: "#kids" },
-          ].map((tab) => (
+          {TABS.map((tab) => (
             <button
               key={tab.key}
               onClick={() => { setActiveTab(tab.key); scrollTo(tab.href); }}
-              className="flex-shrink-0 px-5 py-4 text-sm font-semibold border-b-2 px-5 py-4 text-sm transition-all hover:opacity-70"
+              className="flex-shrink-0 px-5 py-4 text-sm font-semibold border-b-2 transition-all hover:opacity-70"
               style={{
                 borderColor: activeTab === tab.key ? C.maroon : "transparent",
                 color: activeTab === tab.key ? C.maroon : C.brownMid,
@@ -1363,91 +930,79 @@ function App() {
           ))}
         </div>
       </div>
- 
-      {/* -- Wedding Favours -- */}
-      <section id="wedding-favours" className="py-16 max-w-6xl mx-auto px-4">
+
+      {/* Wedding Favours */}
+      <section id="wedding-favours" className="py-16 max-w-6xl mx-auto px-4 scroll-mt-32">
         <SectionHeader
           tag="Wedding Favours"
           title="Cherished Tokens of Love"
           sub="Every piece is thoughtfully curated and custom designed to make your special day unforgettable."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {WEDDING_FAVOURS.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
-        </div>
+        <ProductGrid items={WEDDING_FAVOURS} onOpen={setModalProduct} />
       </section>
- 
-      {/* -- Divider banner -- */}
+
+      {/* Divider banner */}
       <div className="py-12 text-center" style={{ background: C.maroon }}>
-        <BowIcon size={44} />
-        <p className="font-display text-2xl md:text-4xl font-bold mt-3 mb-2" style={{ color: C.goldLight }}>
-          Every Detail, Personalised
-        </p>
-        <p className="text-sm md:text-base max-w-lg mx-auto" style={{ color: "rgba(232,213,163,0.75)" }}>
+        <div className="flex justify-center"><BowIcon size={36} /></div>
+        <p className="font-display text-2xl md:text-4xl font-bold mt-3 mb-2" style={{ color: C.goldLight }}>Every Detail, Personalised</p>
+        <p className="text-sm md:text-base max-w-lg mx-auto px-4" style={{ color: "rgba(232,213,163,0.75)" }}>
           All tag cards, stickers, and engravings are custom-designed to your wedding details. Share your date and names — we handle the rest.
         </p>
       </div>
- 
-      {/* -- Self Care & Essentials -- */}
-      <section id="self-care" className="py-16 max-w-6xl mx-auto px-4">
+
+      {/* Self Care & Essentials */}
+      <section id="self-care" className="py-16 max-w-6xl mx-auto px-4 scroll-mt-32">
         <SectionHeader
           tag="Self Care & Essentials"
           title="Gifts They'll Use Every Day"
           sub="Practical, beautiful, and personal — self care gifts that go beyond the celebration."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-         {SELF_CARE.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
-        </div>
-      </section>
- 
-      {/* -- Lifestyle Essentials -- */}
-      <section id="lifestyle" className="py-16 max-w-6xl mx-auto px-4" style={{ background: C.creamLight }}>
-        <SectionHeader
-          tag="Lifestyle Essentials"
-          title="Keepsakes That Last"
-          sub="Card holders crafted to be carried every day — a lasting reminder of your beautiful day."
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
-         {LIFESTYLE.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
-        </div>
+        <ProductGrid items={SELF_CARE} onOpen={setModalProduct} />
       </section>
 
-      {/* -- PERSONALIZED KEEPSAKES -- */}
-      <section id="personalised" className="py-16 max-w-6xl mx-auto px-4">
+      {/* Lifestyle Essentials (full-width background) */}
+      <div style={{ background: C.creamLight }}>
+        <section id="lifestyle" className="py-16 max-w-6xl mx-auto px-4 scroll-mt-32">
+          <SectionHeader
+            tag="Lifestyle Essentials"
+            title="Keepsakes That Last"
+            sub="Card holders, pens, bags and more — everyday essentials that keep your special day close."
+          />
+          <ProductGrid items={LIFESTYLE} onOpen={setModalProduct} />
+        </section>
+      </div>
+
+      {/* Personalised Keepsakes */}
+      <section id="personalised" className="py-16 max-w-6xl mx-auto px-4 scroll-mt-32">
         <SectionHeader
           tag="Personalised Keepsakes"
-          title="Gifts They'll Use Every Day"
+          title="Made Just for You"
           sub="Custom-designed keepsakes that reflect your unique style and memories."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-         {PERSONALISED.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
-        </div>
+        <ProductGrid items={PERSONALISED} onOpen={setModalProduct} />
       </section>
 
-      {/* -- VIP COLLECTION -- */}
-      <section id="vip" className="py-16 max-w-6xl mx-auto px-4">
+      {/* VIP Collection */}
+      <section id="vip" className="py-16 max-w-6xl mx-auto px-4 scroll-mt-32">
         <SectionHeader
           tag="VIP Collection"
           title="Exclusive Gifts for Special Occasions"
           sub="Premium items designed for those who appreciate the finer things."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-         {VIP.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
-        </div>
+        <ProductGrid items={VIP} onOpen={setModalProduct} />
       </section>
 
-      {/* -- KIDS COLLECTION -- */}
-      <section id="kids" className="py-16 max-w-6xl mx-auto px-4">
+      {/* Kids Collection */}
+      <section id="kids" className="py-16 max-w-6xl mx-auto px-4 scroll-mt-32">
         <SectionHeader
           tag="Kids Collection"
           title="Special made for Gen Alpha"
           sub="Personalised gifts that are fun, practical, and memorable for the little ones."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-         {KIDS.map((p) => <ProductCard key={p.id} p={p} onOpen={setModalProduct} />)}
-        </div>
+        <ProductGrid items={KIDS} onOpen={setModalProduct} />
       </section>
- 
-      {/* -- Why Choose Us -- */}
+
+      {/* Why Choose Us */}
       <section className="py-16" style={{ background: C.creamMid }}>
         <div className="max-w-6xl mx-auto px-4">
           <SectionHeader tag="Why VELVET GIFT" title="Why Couples Choose Us" />
@@ -1467,25 +1022,23 @@ function App() {
           </div>
         </div>
       </section>
- 
-      {/* -- Terms & Conditions -- */}
-      <section id="terms" className="py-16" style={{ background: C.cream }}>
+
+      {/* Terms & Conditions */}
+      <section id="terms" className="py-16 scroll-mt-20" style={{ background: C.cream }}>
         <div className="max-w-4xl mx-auto px-4">
           <SectionHeader tag="Policies" title="Terms & Conditions" />
- 
+
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             {[
               {
-                title: "Cancellation",
-                icon: "📅",
+                title: "Cancellation", icon: "📅",
                 points: [
                   "Any cancellation or postponement of booked events is entitled for rescheduling.",
                   "If cancellation is from our side, we will offer a refund or transfer the deposit to other events, families, or friends.",
                 ],
               },
               {
-                title: "Refund",
-                icon: "💸",
+                title: "Refund", icon: "💸",
                 points: [
                   "Refund is only made if the event cancellation is from VELVET GIFT.",
                   "Since we do not refund, all bookings are given a one (1) year extended period.",
@@ -1493,8 +1046,7 @@ function App() {
                 ],
               },
               {
-                title: "Extra Charges",
-                icon: "➕",
+                title: "Extra Charges", icon: "➕",
                 points: [
                   "Item customisation not stated in the package is subject to additional price.",
                   "URGENT ORDERS (less than 3 weeks prior to event date) will incur additional charges.",
@@ -1516,11 +1068,11 @@ function App() {
               </div>
             ))}
           </div>
- 
+
           {/* Shipping */}
-          <div className="rounded-2xl p-6 md:p-8" style={{ background: C.brownDark }}>
-            <div className="flex items-center gap-3 mb-4">
-              <BowIcon size={36} />
+          <div id="shipping" className="rounded-2xl p-6 md:p-8 scroll-mt-20" style={{ background: C.brownDark }}>
+            <div className="flex items-center gap-6 mb-4">
+              <BowIcon size={24} />
               <h3 className="font-display font-bold text-2xl" style={{ color: C.goldLight }}>Shipping</h3>
             </div>
             <div className="grid md:grid-cols-2 gap-6">
@@ -1539,9 +1091,7 @@ function App() {
                 <p className="text-xs uppercase tracking-widest mb-4 font-semibold" style={{ color: C.gold }}>Our Courier Partners</p>
                 <div className="flex flex-wrap gap-3">
                   {["J&T Express", "Pos Laju", "Lalamove"].map((c) => (
-                    <span key={c} className="px-4 py-2 rounded-full text-sm font-bold" style={{ background: C.creamLight, color: C.brownDark }}>
-                      {c}
-                    </span>
+                    <span key={c} className="px-4 py-2 rounded-full text-sm font-bold" style={{ background: C.creamLight, color: C.brownDark }}>{c}</span>
                   ))}
                 </div>
               </div>
@@ -1549,23 +1099,20 @@ function App() {
           </div>
         </div>
       </section>
- 
-      {/* -- Contact / CTA -- */}
-      <section id="contact" style={{ background: `linear-gradient(135deg, ${C.maroon} 0%, #5A0F25 100%)` }} className="py-16">
+
+      {/* Contact / CTA */}
+      <section id="contact" className="py-16 scroll-mt-20" style={{ background: `linear-gradient(135deg, ${C.maroon} 0%, #5A0F25 100%)` }}>
         <div className="max-w-2xl mx-auto px-4 text-center">
-          <BowIcon size={52} />
-          <h2 className="font-display text-3xl md:text-5xl font-bold mt-4 mb-3" style={{ color: C.goldLight }}>
-            Ready to Order?
-          </h2>
+          <div className="flex justify-center"><BowIcon size={40} /></div>
+          <h2 className="font-display text-3xl md:text-5xl font-bold mt-4 mb-3" style={{ color: C.goldLight }}>Ready to Order?</h2>
           <p className="text-sm md:text-base leading-relaxed mb-8" style={{ color: "rgba(232,213,163,0.8)" }}>
             Send us a WhatsApp message with your event date, product choice, quantity, and any customisation requests. We'll get back to you within 24 hours.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/601119188492"
+              href={WHATSAPP}
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold uppercase tracking-widest transition-all hover:opacity-90 shadow-lg"
               style={{ background: C.goldLight, color: C.brownDark }}
-              
             >
               💬 WhatsApp Now
             </a>
@@ -1582,14 +1129,14 @@ function App() {
           </p>
         </div>
       </section>
- 
-      {/* -- Footer -- */}
-      <footer style={{ background: C.maroon, borderTop: `1px solid rgba(200,168,107,0.2)` }}>
+
+      {/* Footer */}
+      <footer style={{ background: C.maroon, borderTop: "1px solid rgba(200,168,107,0.2)" }}>
         <div className="max-w-6xl mx-auto px-4 py-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
             <div className="sm:col-span-2 lg:col-span-1">
-              <div className="mb-3 flex items-center gap-2">
-                <BowIcon size={32} />
+              <div className="mb-3 flex items-center gap-6">
+                <BowIcon size={20} />
                 <div>
                   <p className="font-display font-bold text-lg leading-none" style={{ color: C.goldLight }}>VELVET GIFT</p>
                   <p className="text-xs tracking-widest" style={{ color: C.gold }}>EXCLUSIVE WEDDING</p>
@@ -1599,47 +1146,62 @@ function App() {
                 Personalised wedding favours for your most memorable day.
               </p>
             </div>
- 
+
             {[
               {
-                title: "Wedding Favours",
-                links: ["Premium Tea & Sugar", "Bahulu in the Box", "Bahulu & Drawstrings", "Kapit in the Box", "Mini Choc Chip Cookies", "Chocolate Bar & Tea", "Envelope Tea", "Premium Envelope Tea"],
+                title: "Collections",
+                links: [
+                  { l: "Wedding Favours", h: "#wedding-favours" },
+                  { l: "Self Care & Essentials", h: "#self-care" },
+                  { l: "Lifestyle Essentials", h: "#lifestyle" },
+                  { l: "Personalised Keepsakes", h: "#personalised" },
+                ],
               },
               {
-                title: "Self Care & Lifestyle",
-                links: ["Nail Clipper", "Nail Clipper & Pillow Box", "Manicure Set", "Car Perfume", "Cosmetic Bag", "Hand Cream & Mirror", "Card Holder", "Card Holder with Sleeve"],
+                title: "More",
+                links: [
+                  { l: "VIP Collection", h: "#vip" },
+                  { l: "Kids Collection", h: "#kids" },
+                ],
               },
               {
                 title: "Information",
-                links: ["How to Order", "Cancellation Policy", "Refund Policy", "Shipping Info", "Self Pickup — USJ 1", "Contact Us"],
+                links: [
+                  { l: "How to Order", h: "#contact" },
+                  { l: "Cancellation Policy", h: "#terms" },
+                  { l: "Refund Policy", h: "#terms" },
+                  { l: "Shipping Info", h: "#shipping" },
+                  { l: "Self Pickup — USJ 1", h: "#shipping" },
+                  { l: "Contact Us", h: "#contact" },
+                ],
               },
             ].map((col) => (
               <div key={col.title}>
                 <p className="font-bold text-xs uppercase tracking-widest mb-4" style={{ color: C.gold }}>{col.title}</p>
                 <ul className="space-y-2">
-                  {col.links.map((l) => (
-                    <li key={l}>
-                      <a href="#" className="text-xs hover:opacity-100 transition-opacity" style={{ color: "rgba(232,213,163,0.55)" }}>{l}</a>
+                  {col.links.map((item) => (
+                    <li key={item.l}>
+                      <a
+                        href={item.h}
+                        onClick={(e) => { e.preventDefault(); scrollTo(item.h); }}
+                        className="text-xs hover:opacity-100 transition-opacity"
+                        style={{ color: "rgba(232,213,163,0.55)" }}
+                      >{item.l}</a>
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
- 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: `1px solid rgba(200,168,107,0.15)` }}>
-            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>
-              © 2026 Velvet Gift. All rights reserved. · velvetgift.my
-            </p>
-            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>
-              Made with ❤ for every couple's special day
-            </p>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: "1px solid rgba(200,168,107,0.15)" }}>
+            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>© 2026 Velvet Gift. All rights reserved. · velvetgift.my</p>
+            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>Made with ❤ for every couple's special day</p>
           </div>
         </div>
-            </footer>
+      </footer>
 
-      {/* -- Product Detail Modal -- */}
-      {modalProduct && <ProductModal p={modalProduct} onClose={() => setModalProduct(null)} />}
+      {modalProduct && <ProductModal p={modalProduct} onClose={closeModal} />}
     </div>
   );
 }
@@ -1647,6 +1209,6 @@ function App() {
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
 </script>
- 
+
 </body>
 </html>
