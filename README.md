@@ -19,3 +19,20 @@ products, view details, and contact us for inquiries.
 - HTML5
 - CSS3
 - JavaScript
+
+Velvet_Gift/
+├── index.html # Main catalog page
+├── images/ # Product and site images
+├── .gitignore
+└── README.md
+
+## Contact
+
+- Business: Velvet Gift
+- Phone / WhatsApp: 01168441534
+- Instagram: https://www.instagram.com/velvetgift.my
+- -Tiktok: https://www.tiktok.com/@velvetgift.my
+
+## License
+
+© 2026 Velvet Gift. All rights reserved.
