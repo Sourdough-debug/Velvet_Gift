@@ -52,12 +52,13 @@ const C = {
   brownDark: "#3B1F0F",
   brownMid: "#6B3D1E",
   maroon: "#7A1430",
-  gold: "#C8A86B",
+  gold: "#7D5F24",
   goldLight: "#E8D5A3",
   border: "#D4BA97",
 };
 
-const WHATSAPP = "https://wa.me/01168441534";
+const WHATSAPP = "https://wa.me/601168441534";
+const waLink = (name) => `${WHATSAPP}?text=${encodeURIComponent(`Hi Velvet Gift, I am interested in ${name}.\nEvent date:\nQuantity:`)}`;
 const PLACEHOLDER = "images/placeholder.jpg";
 
 // ---- Shared text ----
@@ -691,7 +692,7 @@ function ProductCard({ p, onOpen }) {
         onClick={() => onOpen(p)}
         className="relative overflow-hidden group"
         style={{ height: 240, background: C.creamMid }}
-        aria-label={`View details for ${p.name}`}
+        aria-label={`View details for ${<button onClick={() => onOpen(p)} className="hover:underline">{p.name}</button>}`}
       >
         <img
           src={img}
@@ -716,12 +717,12 @@ function ProductCard({ p, onOpen }) {
 
         <div className="flex gap-4 justify-center items-center w-full mt-auto">
           <div className="text-center">
-            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label500}</p>
+            <p className="text-xs tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label500}</p>
             <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{price500}<span className="text-xs font-bold">/pc</span></p>
           </div>
           <div className="hidden sm:block w-px self-stretch" style={{ background: C.border }} />
           <div className="text-center">
-            <p className="text-[10px] tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label100}</p>
+            <p className="text-xs tracking-wide mb-0.5 font-semibold" style={{ color: C.brownMid }}>{label100}</p>
             <p className="font-display text-xl font-extrabold" style={{ color: C.maroon }}>{price100}<span className="text-xs font-bold">/pc</span></p>
           </div>
         </div>
@@ -746,9 +747,17 @@ function App() {
   const [modalProduct, setModalProduct] = useState(null);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", fn, { passive: true });
-    return () => window.removeEventListener("scroll", fn);
+  const fn = () => {
+    setScrolled(window.scrollY > 50);
+    let current = TABS[0].key;
+    TABS.forEach((t) => {
+      const el = document.querySelector(t.href);
+      if (el && el.getBoundingClientRect().top <= 160) current = t.key;
+    });
+    setActiveTab(current);
+  };
+  window.addEventListener("scroll", fn, { passive: true });
+  return () => window.removeEventListener("scroll", fn);
   }, []);
 
   const scrollTo = (href) => {
@@ -1121,7 +1130,7 @@ function App() {
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold uppercase tracking-widest border-2 transition-all hover:opacity-90"
               style={{ borderColor: C.goldLight, color: C.goldLight }}
             >
-              ✉ Social Media
+              🔗 Social Media
             </a>
           </div>
           <p className="mt-6 text-xs" style={{ color: "rgba(232,213,163,0.55)" }}>
@@ -1142,7 +1151,7 @@ function App() {
                   <p className="text-xs tracking-widest" style={{ color: C.gold }}>EXCLUSIVE WEDDING</p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed" style={{ color: "rgba(232,213,163,0.6)" }}>
+              <p className="text-sm leading-relaxed" style={{ color: "rgba(232,213,163,0.8)" }}>
                 Personalised wedding favours for your most memorable day.
               </p>
             </div>
@@ -1195,11 +1204,14 @@ function App() {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: "1px solid rgba(200,168,107,0.15)" }}>
-            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>© 2026 Velvet Gift. All rights reserved. · velvetgift.my</p>
-            <p className="text-xs" style={{ color: "rgba(232,213,163,0.35)" }}>Made with ❤ for every couple's special day</p>
+            <p className="text-xs" style={{ color: "rgba(232,213,163,0.8)" }}>© 2026 Velvet Gift. All rights reserved. · velvetgift.my</p>
+            <p className="text-xs" style={{ color: "rgba(232,213,163,0.8)" }}>Made with ❤ for every couple's special day</p>
           </div>
         </div>
       </footer>
+
+      <a href={WHATSAPP} className="sm:hidden fixed bottom-4 right-4 z-40 px-5 py-3 rounded-full text-sm font-bold shadow-lg"
+      style={{ background: C.maroon, color: C.creamLight }}>💬 WhatsApp</a>
 
       {modalProduct && <ProductModal p={modalProduct} onClose={closeModal} />}
     </div>
