@@ -1,4 +1,4 @@
-# [Your Business Name] — Product Catalog
+# [Velvet Gift] — Product Catalog
 
 A static website showcasing our product catalog. Visitors can browse
 products, view details, and contact us for inquiries.
