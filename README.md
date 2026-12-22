@@ -5,8 +5,7 @@ products, view details, and contact us for inquiries.
 
 ## Live Site
 
-🔗 [https://your-username.github.io/repo-name/](https://your-username.github.io/repo-name/)
-
+🔗 
 ## Features
 
 - Product listing with categories
